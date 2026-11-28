@@ -57,6 +57,7 @@ jobs:
           python security/patch_payment_experience.py site
           python security/patch_gallery_upload.py site
           python security/patch_staff_admin.py site
+          python security/patch_info_pages.py site
           python - <<'PY'
           from pathlib import Path
           root = Path("site")
@@ -116,6 +117,8 @@ jobs:
           test -f site/faq.html
           test -f site/about.html
           test -f site/contact.html
+          test -f site/how-to-order.html
+          grep -q 'كيفية الطلب' site/index.html
       - uses: actions/upload-pages-artifact@v3
         if: steps.archive.outputs.exists == 'true'
         with:
