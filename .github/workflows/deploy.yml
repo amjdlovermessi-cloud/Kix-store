@@ -110,6 +110,9 @@ jobs:
         run: |
           node --check site/kix-commerce-enhancements.js
           node --check site/kix-payment-experience.js
+          node --check site/kix-product-order-counts.js
+          test -f site/kix-product-order-counts.css
+          grep -q 'get_public_product_stats' site/kix-product-order-counts.js
           grep -q 'receipt_data:f.get' site/store.js
           grep -q 'data-payment-select="asiacell"' site/index.html
           grep -q 'kix-method-card' site/payment.html
