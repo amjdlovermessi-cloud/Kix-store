@@ -54,6 +54,7 @@ jobs:
           python security/patch_marketplace_refinement.py site
           python security/patch_customer_suite.py site
           python security/patch_commerce_experience.py site
+          python security/patch_product_order_counts.py site
           python security/patch_payment_experience.py site
           python security/patch_gallery_upload.py site
           python security/patch_staff_admin.py site
