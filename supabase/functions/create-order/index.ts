@@ -74,6 +74,7 @@ Deno.serve(async (req) => {
 
     const name = String(body.customer_name || '').trim();
     const phone = String(body.phone || '').trim();
+    const customerContact = String(body.customer_contact || '').trim().slice(0, 120);
     const email = String(body.email || '').trim();
     const notes = String(body.notes || '').trim().slice(0, 1000);
     const payment = String(body.payment_method || '');
@@ -141,6 +142,7 @@ Deno.serve(async (req) => {
         customer_id: customerId,
         customer_name: name,
         phone,
+        customer_contact: customerContact,
         email,
         notes,
         payment_method: payment,
@@ -183,6 +185,19 @@ Deno.serve(async (req) => {
         await supabase.from('orders').delete().eq('id', order.id);
         throw receiptUpdateError;
       }
+    }
+
+    // Notify the private KIX Telegram bot after the order and any receipt are safely stored.
+    // Notification failure must not undo a valid customer order.
+    try {
+      const notifyResponse = await fetch('https://ai-assistant-telegram-4i2z.vercel.app/api/kix-order-notification', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ order_id: order.id })
+      });
+      if (!notifyResponse.ok) console.error('Telegram order notification returned', notifyResponse.status);
+    } catch (notifyError) {
+      console.error('Telegram order notification failed:', notifyError);
     }
 
     return json({ order });
