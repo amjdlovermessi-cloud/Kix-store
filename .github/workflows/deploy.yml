@@ -114,6 +114,8 @@ jobs:
           test -f site/kix-product-order-counts.css
           grep -q 'get_public_product_stats' site/kix-product-order-counts.js
           grep -q 'receipt_data:f.get' site/store.js
+          grep -q 'customer_contact:f.get' site/store.js
+          grep -q 'name="customer_contact"' site/index.html
           grep -q 'data-payment-select="asiacell"' site/index.html
           grep -q 'kix-method-card' site/payment.html
           test -f site/guarantee.html
