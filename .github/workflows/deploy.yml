@@ -108,6 +108,7 @@ jobs:
       - name: Validate storefront output
         if: steps.archive.outputs.exists == 'true'
         run: |
+          set -x
           node --check site/kix-commerce-enhancements.js
           node --check site/kix-payment-experience.js
           node --check site/kix-product-order-counts.js
