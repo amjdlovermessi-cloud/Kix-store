@@ -15,9 +15,9 @@ html = index.read_text(encoding="utf-8")
 if 'id="kixPublicStats"' not in html:
     raise SystemExit("Public statistics section not found in index.html")
 if "kix-product-order-counts.css" not in html:
-    html = re.sub(r"</head\\s*>", '<link rel="stylesheet" href="kix-product-order-counts.css?v=20261128-1">\\n</head>', html, count=1, flags=re.I)
+    html = re.sub(r"</head\s*>", '<link rel="stylesheet" href="kix-product-order-counts.css?v=20261128-1">\n</head>', html, count=1, flags=re.I)
 if "kix-product-order-counts.js" not in html:
-    html = re.sub(r"</head\\s*>", '<script src="kix-product-order-counts.js?v=20261128-1" defer></script>\\n</head>', html, count=1, flags=re.I)
+    html = re.sub(r"</head\s*>", '<script src="kix-product-order-counts.js?v=20261128-1" defer></script>\n</head>', html, count=1, flags=re.I)
 if "kix-product-order-counts.js" not in html or "kix-product-order-counts.css" not in html:
     raise SystemExit("Could not install product statistics assets")
 index.write_text(html, encoding="utf-8")
