@@ -55,10 +55,10 @@ jobs:
           python security/patch_customer_suite.py site
           python security/patch_commerce_experience.py site
           python security/patch_product_order_counts.py site
-          python security/patch_payment_experience.py site
           python security/patch_gallery_upload.py site
           python security/patch_staff_admin.py site
           python security/patch_info_pages.py site
+          python security/patch_payment_experience.py site
           python - <<'PY'
           from pathlib import Path
           root = Path("site")
