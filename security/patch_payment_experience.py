@@ -59,6 +59,8 @@ payment = site / 'payment.html'
 if payment.exists():
     phtml = payment.read_text(encoding='utf-8')
     start = phtml.find('<article class="kix-policy-card">')
+    if start < 0:
+        start = phtml.find('<article class="info-content">')
     end = phtml.find('</article>', start)
     if start >= 0 and end >= 0:
         body = '''<article class="kix-policy-card kix-payment-methods-page"><span class="eyebrow">PAYMENT METHODS</span><h1>طرق الدفع المتاحة</h1><p>اختَر الوسيلة المناسبة إلك. تظهر تفاصيل التحويل داخل صفحة إتمام الطلب حتى تستخدم أحدث بيانات الاستلام.</p>
