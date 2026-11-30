@@ -1,5 +1,6 @@
 from pathlib import Path
 from datetime import datetime, timezone
+import json
 import re
 import xml.etree.ElementTree as ET
 import sys
@@ -16,40 +17,51 @@ pages = {
     "how-to-order.html": ("كيفية الطلب | KIX Store", "دليل مبسط لشراء المنتجات الرقمية من KIX Store، من اختيار المنتج إلى الدفع واستلام الطلب."),
     "product-detail.html": ("تفاصيل المنتج | KIX Store", "اكتشف تفاصيل المنتجات الرقمية في KIX Store وتحقق من المنصة والمنطقة والسعر قبل الطلب.")
 }
-def set_meta(html, name, content, attr="name"):
-    pattern = re.compile(r'<meta\\s+' + attr + r'=["\\']' + re.escape(name) + r'["\\'][^>]*>', re.I)
-    tag = f'<meta {attr}="{name}" content="{content}">'
+
+def set_meta(html, key, value, attr="name"):
+    pattern = re.compile(r'<meta[^>]*' + attr + r'="' + re.escape(key) + r'"[^>]*>', re.I)
+    tag = '<meta ' + attr + '="' + key + '" content="' + value + '">'
     if pattern.search(html):
-        return pattern.sub(tag, html, count=1)
-    return re.sub(r'</head\\s*>', tag + '\\n</head>', html, count=1, flags=re.I)
+        return pattern.sub(lambda _: tag, html, count=1)
+    return re.sub(r'</head\s*>', lambda _: tag + "\n</head>", html, count=1, flags=re.I)
 
 for filename, (title, description) in pages.items():
     path = site / filename
     if not path.is_file():
         continue
     html = path.read_text(encoding="utf-8")
-    html = re.sub(r'<title>.*?</title>', '<title>' + title + '</title>', html, count=1, flags=re.I|re.S) if re.search(r'<title>.*?</title>', html, re.I|re.S) else html.replace('</head>', '<title>' + title + '</title></head>', 1)
+    title_tag = "<title>" + title + "</title>"
+    if re.search(r'<title>.*?</title>', html, re.I | re.S):
+        html = re.sub(r'<title>.*?</title>', lambda _: title_tag, html, count=1, flags=re.I | re.S)
+    else:
+        html = re.sub(r'</head\s*>', lambda _: title_tag + "\n</head>", html, count=1, flags=re.I)
+
     html = set_meta(html, "description", description)
     html = set_meta(html, "robots", "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1")
     canonical = base + ("/" if filename == "index.html" else "/" + filename)
-    canonical_tag = f'<link rel="canonical" href="{canonical}">'
-    if re.search(r'<link\\s+rel=["\\']canonical["\\']', html, re.I):
-        html = re.sub(r'<link\\s+rel=["\\']canonical["\\'][^>]*>', canonical_tag, html, count=1, flags=re.I)
+    canonical_tag = '<link rel="canonical" href="' + canonical + '">'
+    if re.search(r'<link[^>]*rel="canonical"', html, re.I):
+        html = re.sub(r'<link[^>]*rel="canonical"[^>]*>', lambda _: canonical_tag, html, count=1, flags=re.I)
     else:
-        html = re.sub(r'</head\\s*>', canonical_tag + '\\n</head>', html, count=1, flags=re.I)
-    html = set_meta(html, "og:type", "website", "property")
-    html = set_meta(html, "og:site_name", "KIX Store", "property")
-    html = set_meta(html, "og:locale", "ar_IQ", "property")
-    html = set_meta(html, "og:title", title, "property")
-    html = set_meta(html, "og:description", description, "property")
-    html = set_meta(html, "og:url", canonical, "property")
-    html = set_meta(html, "og:image", base + "/assets/kix-mascot-3d.png", "property")
-    html = set_meta(html, "twitter:card", "summary_large_image")
-    html = set_meta(html, "twitter:title", title)
-    html = set_meta(html, "twitter:description", description)
-    html = set_meta(html, "twitter:image", base + "/assets/kix-mascot-3d.png")
-    html = re.sub(r'<html\\b(?![^>]*\\blang=)', '<html lang="ar-IQ"', html, count=1, flags=re.I)
+        html = re.sub(r'</head\s*>', lambda _: canonical_tag + "\n</head>", html, count=1, flags=re.I)
+
+    for key, value in (
+        ("og:type", "website"), ("og:site_name", "KIX Store"),
+        ("og:locale", "ar_IQ"), ("og:title", title),
+        ("og:description", description), ("og:url", canonical),
+        ("og:image", base + "/assets/kix-mascot-3d.png")
+    ):
+        html = set_meta(html, key, value, "property")
+    for key, value in (
+        ("twitter:card", "summary_large_image"), ("twitter:title", title),
+        ("twitter:description", description),
+        ("twitter:image", base + "/assets/kix-mascot-3d.png")
+    ):
+        html = set_meta(html, key, value)
+
+    html = re.sub(r'<html\b(?![^>]*\blang=)', '<html lang="ar-IQ"', html, count=1, flags=re.I)
     html = html.replace('<html lang="ar"', '<html lang="ar-IQ"', 1)
+
     if filename == "index.html" and 'id="kixStoreStructuredData"' not in html:
         schema = {
             "@context": "https://schema.org",
@@ -64,9 +76,9 @@ for filename, (title, description) in pages.items():
             "availableLanguage": ["Arabic", "English"],
             "sameAs": ["https://www.instagram.com/kixstore_1/", "https://t.me/kixstore1"]
         }
-        import json
         script = '<script id="kixStoreStructuredData" type="application/ld+json">' + json.dumps(schema, ensure_ascii=False) + '</script>'
-        html = re.sub(r'</head\\s*>', script + '\\n</head>', html, count=1, flags=re.I)
+        html = re.sub(r'</head\s*>', lambda _: script + "\n</head>", html, count=1, flags=re.I)
+
     path.write_text(html, encoding="utf-8")
 
 urls = ["index.html", "about.html", "payment.html", "contact.html", "faq.html", "guarantee.html", "how-to-order.html", "product-detail.html"]
@@ -82,5 +94,8 @@ for filename in urls:
     ET.SubElement(entry, "priority").text = "1.0" if filename == "index.html" else "0.6"
 ET.indent(urlset, space="  ")
 ET.ElementTree(urlset).write(site / "sitemap.xml", encoding="utf-8", xml_declaration=True)
-(site / "robots.txt").write_text("User-agent: *\\nAllow: /\\nDisallow: /owner.html\\nDisallow: /admin.js\\nDisallow: /supplier.html\\nSitemap: " + base + "/sitemap.xml\\n", encoding="utf-8")
+(site / "robots.txt").write_text(
+    "User-agent: *\nAllow: /\nDisallow: /owner.html\nDisallow: /admin.js\nDisallow: /supplier.html\nSitemap: " + base + "/sitemap.xml\n",
+    encoding="utf-8"
+)
 print("KIX SEO installed: Arabic metadata, canonical URLs, Open Graph, Store structured data, robots.txt, and sitemap.xml.")
