@@ -81,17 +81,41 @@ for filename, (title, description) in pages.items():
 
     path.write_text(html, encoding="utf-8")
 
-urls = ["index.html", "about.html", "payment.html", "contact.html", "faq.html", "guarantee.html", "how-to-order.html", "product-detail.html"]
+urls = ["index.html", "about.html", "payment.html", "contact.html", "faq.html", "guarantee.html", "how-to-order.html"]
 today = datetime.now(timezone.utc).date().isoformat()
 urlset = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-for filename in urls:
-    if not (site / filename).is_file():
-        continue
+
+def add_url(loc, priority):
     entry = ET.SubElement(urlset, "url")
-    ET.SubElement(entry, "loc").text = base + ("/" if filename == "index.html" else "/" + filename)
+    ET.SubElement(entry, "loc").text = loc
     ET.SubElement(entry, "lastmod").text = today
     ET.SubElement(entry, "changefreq").text = "weekly"
-    ET.SubElement(entry, "priority").text = "1.0" if filename == "index.html" else "0.6"
+    ET.SubElement(entry, "priority").text = priority
+
+for filename in urls:
+    if (site / filename).is_file():
+        add_url(base + ("/" if filename == "index.html" else "/" + filename), "1.0" if filename == "index.html" else "0.6")
+
+try:
+    config = (site / "config.js").read_text(encoding="utf-8")
+    url_match = re.search(r"supabaseUrl:\s*['\"]([^'\"]+)", config)
+    key_match = re.search(r"supabaseAnonKey:\s*['\"]([^'\"]+)", config)
+    if url_match and key_match:
+        from urllib.request import Request, urlopen
+        api_url = url_match.group(1).rstrip("/") + "/rest/v1/products?select=id&active=eq.true&order=sort_order.asc&limit=1000"
+        request = Request(api_url, headers={"apikey": key_match.group(1), "Authorization": "Bearer " + key_match.group(1), "Accept": "application/json"})
+        with urlopen(request, timeout=20) as response:
+            products = json.loads(response.read().decode("utf-8"))
+        for product in products:
+            product_id = product.get("id")
+            if product_id is not None:
+                add_url(base + "/product-detail.html?id=" + __import__("urllib.parse", fromlist=["quote"]).quote(str(product_id), safe=""), "0.7")
+        print("Sitemap includes " + str(len(products)) + " active product URLs.")
+    else:
+        print("SEO warning: Supabase public config not found; product URLs were not added.")
+except Exception as exc:
+    print("SEO warning: could not fetch product IDs for sitemap: " + str(exc))
+
 ET.indent(urlset, space="  ")
 ET.ElementTree(urlset).write(site / "sitemap.xml", encoding="utf-8", xml_declaration=True)
 (site / "robots.txt").write_text(
