@@ -27,9 +27,31 @@ function changeQty(delta){
  writeCart(cart);
  toast(next?"تم تحديث عدد النسخ":"تم حذف المنتج من السلة");
 }
+function setSeoMeta(key,value,property=false){const attr=property?'property':'name';let node=document.querySelector('meta['+attr+'="'+key+'"]');if(!node){node=document.createElement('meta');node.setAttribute(attr,key);document.head.append(node)}node.setAttribute('content',value)}
+function updateProductSeo(p,cat){
+ const title=p.name+' | KIX Store';
+ const description=String(p.description||'اشترِ '+p.name+' من KIX Store، متجر المنتجات الرقمية في العراق.').replace(/\\s+/g,' ').slice(0,300);
+ const canonical=location.origin+location.pathname+'?id='+encodeURIComponent(p.id);
+ const imageUrl=new URL(image(p.image_url),location.href).href;
+ document.title=title;
+ setSeoMeta('description',description);
+ setSeoMeta('og:type','product',true);setSeoMeta('og:site_name','KIX Store',true);
+ setSeoMeta('og:title',title,true);setSeoMeta('og:description',description,true);
+ setSeoMeta('og:url',canonical,true);setSeoMeta('og:image',imageUrl,true);
+ setSeoMeta('twitter:card','summary_large_image');setSeoMeta('twitter:title',title);
+ setSeoMeta('twitter:description',description);setSeoMeta('twitter:image',imageUrl);
+ let link=document.querySelector('link[rel="canonical"]');
+ if(!link){link=document.createElement('link');link.rel='canonical';document.head.append(link)}
+ link.href=canonical;
+ const schema={ '@context':'https://schema.org','@type':'Product',name:p.name,description:description,image:[imageUrl],sku:String(p.id),category:cat?.name||undefined,offers:{'@type':'Offer',price:Number(p.price_iqd||0),priceCurrency:'IQD',availability:'https://schema.org/InStock',url:canonical}};
+ let script=document.getElementById('kixProductStructuredData');
+ if(!script){script=document.createElement('script');script.id='kixProductStructuredData';script.type='application/ld+json';document.head.append(script)}
+ script.textContent=JSON.stringify(schema);
+}
 function render(p,cats){
- product=p;document.title=p.name+" | Kix Store";
+ product=p;
  const cat=cats.find(c=>String(c.id)===String(p.category_id));
+ updateProductSeo(p,cat);
  const el=$("#kixDetailContent");
  el.innerHTML='<article class="kix-detail-card"><div class="kix-detail-image"><img src="'+esc(image(p.image_url))+'" alt="'+esc(p.name)+'">'+(p.badge?'<span class="product-badge">'+esc(p.badge)+'</span>':'')+'</div><div class="kix-detail-info"><span class="eyebrow">KIX DIGITAL STORE'+(cat?' · '+esc(cat.name):'')+'</span><h1>'+esc(p.name)+'</h1><div class="kix-detail-price">'+fmt(p.price_iqd)+'</div><div class="kix-detail-description">'+esc(p.description||'منتج رقمي من Kix Store. راجع التفاصيل قبل إتمام الطلب.')+'</div><div class="kix-detail-facts"><div><b>التسليم</b><span>رقمي بعد تأكيد الطلب والدفع</span></div><div><b>الدعم</b><span>متاح عبر واتساب وتلغرام</span></div><div><b>ملاحظة</b><span>يمكنك كتابة المنصة أو المنطقة أو أي تفاصيل مطلوبة في ملاحظات الطلب</span></div></div><div class="kix-quantity-box"><span class="kix-quantity-label">عدد النسخ</span><div class="kix-quantity-control"><button type="button" id="kixQtyMinus" aria-label="تقليل عدد النسخ">−</button><strong id="kixQtyValue">0</strong><button type="button" id="kixQtyPlus" aria-label="زيادة عدد النسخ">+</button></div><div class="kix-quantity-total">الإجمالي: <strong id="kixQtyTotal">0 د.ع</strong></div><small>اختر العدد المطلوب، وستُحدّث السلة تلقائياً.</small></div><a class="kix-detail-contact" href="index.html#contact">تحتاج مساعدة قبل الشراء؟ تواصل معنا</a></div></article>';
  $("#kixQtyMinus").onclick=()=>changeQty(-1);
