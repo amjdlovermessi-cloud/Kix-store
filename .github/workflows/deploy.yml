@@ -59,6 +59,7 @@ jobs:
           python security/patch_staff_admin.py site
           python security/patch_info_pages.py site
           python security/patch_payment_experience.py site
+          cp kix-product-detail.js site/kix-product-detail.js
           python security/patch_seo.py site
           python - <<'PY'
           from pathlib import Path
@@ -111,6 +112,7 @@ jobs:
         run: |
           set -x
           node --check site/store.js
+          node --check site/kix-product-detail.js
           node --check site/kix-commerce-enhancements.js
           node --check site/kix-payment-experience.js
           node --check site/kix-product-order-counts.js
