@@ -37,6 +37,8 @@ for filename, (title, description) in pages.items():
         html = re.sub(r'</head\s*>', lambda _: title_tag + "\n</head>", html, count=1, flags=re.I)
 
     html = set_meta(html, "description", description)
+    if filename == "product-detail.html":
+        html = html.replace('src="kix-product-detail.js"', 'src="kix-product-detail.js?v=20261130-1"')
     html = set_meta(html, "robots", "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1")
     canonical = base + ("/" if filename == "index.html" else "/" + filename)
     canonical_tag = '<link rel="canonical" href="' + canonical + '">'
