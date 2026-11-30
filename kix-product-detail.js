@@ -30,7 +30,7 @@ function changeQty(delta){
 function setSeoMeta(key,value,property=false){const attr=property?'property':'name';let node=document.querySelector('meta['+attr+'="'+key+'"]');if(!node){node=document.createElement('meta');node.setAttribute(attr,key);document.head.append(node)}node.setAttribute('content',value)}
 function updateProductSeo(p,cat){
  const title=p.name+' | KIX Store';
- const description=String(p.description||'اشترِ '+p.name+' من KIX Store، متجر المنتجات الرقمية في العراق.').replace(/\\s+/g,' ').slice(0,300);
+ const description=String(p.description||'اشترِ '+p.name+' من KIX Store، متجر المنتجات الرقمية في العراق.').replace(/\s+/g,' ').slice(0,300);
  const canonical=location.origin+location.pathname+'?id='+encodeURIComponent(p.id);
  const imageUrl=new URL(image(p.image_url),location.href).href;
  document.title=title;
