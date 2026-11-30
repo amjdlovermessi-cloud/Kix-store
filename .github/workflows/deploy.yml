@@ -59,6 +59,7 @@ jobs:
           python security/patch_staff_admin.py site
           python security/patch_info_pages.py site
           python security/patch_payment_experience.py site
+          python security/patch_seo.py site
           python - <<'PY'
           from pathlib import Path
           root = Path("site")
@@ -109,6 +110,7 @@ jobs:
         if: steps.archive.outputs.exists == 'true'
         run: |
           set -x
+          node --check site/store.js
           node --check site/kix-commerce-enhancements.js
           node --check site/kix-payment-experience.js
           node --check site/kix-product-order-counts.js
@@ -126,6 +128,10 @@ jobs:
           test -f site/contact.html
           test -f site/how-to-order.html
           grep -q 'كيفية الطلب' site/index.html
+          grep -q 'kixStoreStructuredData' site/index.html
+          grep -q 'rel="canonical"' site/index.html
+          test -s site/sitemap.xml
+          grep -q 'Sitemap: https://kixstore.fluxcast.dev/sitemap.xml' site/robots.txt
       - uses: actions/upload-pages-artifact@v3
         if: steps.archive.outputs.exists == 'true'
         with:
