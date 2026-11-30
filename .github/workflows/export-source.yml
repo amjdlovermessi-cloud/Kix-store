@@ -1,0 +1,41 @@
+name: Export Kix Store source archive
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/export-source.yml'
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare clean source package
+        run: |
+          mkdir -p export/Kix-store
+          rsync -a ./ export/Kix-store/ \
+            --exclude='.git/' \
+            --exclude='node_modules/' \
+            --exclude='dist/' \
+            --exclude='build/' \
+            --exclude='.next/' \
+            --exclude='.cache/' \
+            --exclude='__pycache__/' \
+            --exclude='.pytest_cache/' \
+            --exclude='.mypy_cache/' \
+            --exclude='.turbo/' \
+            --exclude='coverage/' \
+            --exclude='export/' \
+            --exclude='.vercel/' \
+            --exclude='.DS_Store'
+          find export/Kix-store -type f \( -name '.env' -o -name '.env.*' \) ! -name '.env.example' -delete
+          cd export
+          zip -qr ../Kix-Store-Source-main.zip Kix-store
+      - name: Upload source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kix-Store-Source-main
+          path: Kix-Store-Source-main.zip
+          if-no-files-found: error
+          retention-days: 7
