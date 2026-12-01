@@ -29,3 +29,9 @@ assert "security definer" not in guard.lower()
 assert 'drop policy if exists "staff view payment receipts"' in migration
 assert "as $$" in staff and "as $\n" not in staff
 print("Coupon checkout, visit throttling, and corrected security migration checks passed.")
+
+owner_grants = (root / "supabase/migrations/20261201170336_restrict_anon_owner_staff_helpers_20261201.sql").read_text(encoding="utf-8")
+staff_anon_revoke = (root / "supabase/migrations/20261201170354_revoke_anon_is_staff_20261201.sql").read_text(encoding="utf-8")
+assert "revoke execute on function public.is_owner() from public" in owner_grants
+assert "revoke execute on function public.is_staff() from public" in owner_grants
+assert "revoke execute on function public.is_staff() from anon" in staff_anon_revoke
