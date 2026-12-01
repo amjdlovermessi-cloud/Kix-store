@@ -1,0 +1,27 @@
+name: Verify KIX Store changes
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test brand refresh
+        run: python security/test_brand_refresh.py
+      - name: Test marketplace and vibrant palette
+        run: python security/test_marketplace_refinement.py
+      - name: Test staff permissions and admin access
+        run: python security/test_staff_admin.py
+      - name: Test product sorting
+        run: python security/test_product_sorting.py
+      - name: Test coupon checkout and security hardening
+        run: python security/test_coupon_server_integration.py
