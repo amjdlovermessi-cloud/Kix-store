@@ -3,6 +3,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 order = (root / "supabase/functions/create-order/index.ts").read_text(encoding="utf-8")
 visit = (root / "supabase/functions/track-store-visit/index.ts").read_text(encoding="utf-8")
+notify = (root / "supabase/functions/kix-telegram-admin/index.ts").read_text(encoding="utf-8")
 migration = (root / "supabase/migrations/20261201165618_security_context_hardening_20261201.sql").read_text(encoding="utf-8")
 staff = (root / "supabase/migrations/20261127_store_staff_permissions.sql").read_text(encoding="utf-8")
 
@@ -14,6 +15,11 @@ assert "reservedCoupon = null" in order
 assert "p_max_requests:30" in visit and "p_window_seconds:600" in visit
 assert "if(rateError)" in visit and "allowed!==true" in visit
 assert "rawIp+'|track-store-visit'" in visit
+assert "hmacSha256Hex(serviceRoleKey" in order
+assert "'x-kix-timestamp': notificationTimestamp" in order
+assert "'x-kix-signature': `sha256=${notificationSignature}`" in order
+assert "verify_order_notification_signature" in notify
+assert "crypto.subtle.sign('HMAC'" in notify
 assert "security invoker" in migration.lower()
 assert "session_user in ('postgres', 'supabase_admin')" in migration
 assert "current_user in" not in migration
