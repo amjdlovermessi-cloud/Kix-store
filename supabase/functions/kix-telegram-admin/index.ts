@@ -15,7 +15,7 @@ Deno.serve(async (req: Request) => {
       const timestamp = String(body.timestamp || '');
       const rawBody = String(body.raw_body || '');
       const signature = String(body.signature || '').replace(/^sha256=/i, '').toLowerCase();
-      if (!/^\\d{13}$/.test(timestamp) || Math.abs(Date.now() - Number(timestamp)) > 5 * 60 * 1000 || rawBody.length > 8192 || !/^[a-f0-9]{64}$/.test(signature)) {
+      if (!/^\d{13}$/.test(timestamp) || Math.abs(Date.now() - Number(timestamp)) > 5 * 60 * 1000 || rawBody.length > 8192 || !/^[a-f0-9]{64}$/.test(signature)) {
         return json({ valid: false }, 401);
       }
       const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(serviceRoleKey), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
