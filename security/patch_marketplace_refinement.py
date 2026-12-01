@@ -64,7 +64,8 @@ for page in sorted(site.rglob("*.html")):
         )
     else:
         if not re.search(r'</head\s*>', page_html, flags=re.I):
-            raise SystemExit(f"Marketplace palette: missing </head> in {page.relative_to(site)}")
+            print(f"Skipping HTML verification fragment without a head: {page.relative_to(site)}")
+            continue
         page_html = re.sub(r'</head\s*>', tag + "\n</head>", page_html, count=1, flags=re.I)
     page.write_text(page_html, encoding="utf-8")
 
