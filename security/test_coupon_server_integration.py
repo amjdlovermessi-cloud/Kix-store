@@ -3,7 +3,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 order = (root / "supabase/functions/create-order/index.ts").read_text(encoding="utf-8")
 visit = (root / "supabase/functions/track-store-visit/index.ts").read_text(encoding="utf-8")
-migration = (root / "supabase/migrations/20261201_security_context_hardening.sql").read_text(encoding="utf-8")
+migration = (root / "supabase/migrations/20261201165618_security_context_hardening_20261201.sql").read_text(encoding="utf-8")
 staff = (root / "supabase/migrations/20261127_store_staff_permissions.sql").read_text(encoding="utf-8")
 
 assert "reserve_coupon" in order and "release_coupon" in order
