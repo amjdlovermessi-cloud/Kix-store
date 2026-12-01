@@ -13,18 +13,19 @@ function json(body: unknown, status = 200) {
 
 async function hashClientIp(ip: string, secret: string): Promise<string> {
   const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    'raw',
-    encoder.encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign']
-  );
+  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(ip));
   return Array.from(new Uint8Array(signature), byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
+async function releaseCoupon(client: any, code: string) {
+  const { error } = await client.rpc('release_coupon', { p_code: code });
+  if (error) console.error('Failed to release coupon reservation:', error.message);
+}
+
 Deno.serve(async (req) => {
+  let adminClient: any = null;
+  let reservedCoupon: string | null = null;
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
@@ -43,6 +44,7 @@ Deno.serve(async (req) => {
     if (!supabaseUrl || !serviceRoleKey) throw new Error('Server configuration is incomplete.');
 
     const supabase = createClient(supabaseUrl, serviceRoleKey);
+    adminClient = supabase;
     const ipHash = await hashClientIp(rawIp, serviceRoleKey);
     const { data: allowed, error: rateError } = await supabase.rpc('consume_order_rate_limit', {
       p_key_hash: ipHash,
@@ -97,6 +99,17 @@ Deno.serve(async (req) => {
     if (receiptData && (receiptData.length > 7 * 1024 * 1024 || !['image/jpeg','image/png','image/webp'].includes(receiptMime))) {
       return json({ error: 'ملف القسيمة غير صالح أو حجمه أكبر من المسموح.' }, 400);
     }
+    let receiptBytes: Uint8Array | null = null;
+    if (receiptData) {
+      try {
+        const binary = atob(receiptData);
+        receiptBytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) receiptBytes[i] = binary.charCodeAt(i);
+      } catch {
+        return json({ error: 'ملف القسيمة غير صالح.' }, 400);
+      }
+      if (receiptBytes.byteLength > 5 * 1024 * 1024) return json({ error: 'حجم صورة القسيمة أكبر من 5 ميغابايت.' }, 400);
+    }
     if (!items.length || items.length > 30) {
       return json({ error: 'السلة فارغة أو تحتوي على عدد كبير من المنتجات.' }, 400);
     }
@@ -133,6 +146,33 @@ Deno.serve(async (req) => {
     const total = rows.reduce((sum, row) => sum + row.quantity * row.unit_price_iqd, 0);
     if (!Number.isSafeInteger(total) || total <= 0) return json({ error: 'تعذر حساب قيمة الطلب.' }, 400);
 
+    // The browser coupon check is only a preview. Reserve and recalculate it against
+    // product prices read from the database, using the atomic database RPC.
+    const couponCode = String(body.coupon_code || '').trim().toUpperCase();
+    if (couponCode && !/^[A-Z0-9_-]{3,32}$/.test(couponCode)) {
+      return json({ error: 'كود الخصم غير صالح.' }, 400);
+    }
+    let discount = 0;
+    if (couponCode) {
+      const { data: reservation, error: couponError } = await supabase.rpc('reserve_coupon', {
+        p_code: couponCode,
+        p_subtotal_iqd: total
+      });
+      if (couponError) {
+        console.error('Coupon reservation failed:', couponError.message);
+        return json({ error: 'تعذر تطبيق كود الخصم حالياً. حاول مجدداً.' }, 503);
+      }
+      if (!reservation || reservation.valid !== true) {
+        return json({ error: reservation?.message || 'كود الخصم غير صالح أو منتهي أو وصل حد الاستخدام.' }, 400);
+      }
+      reservedCoupon = couponCode;
+      discount = Number(reservation.discount_iqd);
+      if (!Number.isSafeInteger(discount) || discount < 0 || discount > total) {
+        throw new Error('Invalid discount returned by reserve_coupon.');
+      }
+    }
+    const finalTotal = total - discount;
+
     const suffix = crypto.randomUUID().replaceAll('-', '').slice(0, 7).toUpperCase();
     const orderNumber = `KIX-${new Date().toISOString().slice(2, 10).replaceAll('-', '')}-${suffix}`;
     const { data: order, error: oErr } = await supabase
@@ -147,8 +187,9 @@ Deno.serve(async (req) => {
         notes,
         payment_method: payment,
         subtotal_iqd: total,
-        discount_iqd: 0,
-        total_iqd: total,
+        coupon_code: couponCode || null,
+        discount_iqd: discount,
+        total_iqd: finalTotal,
         status: 'pending'
       })
       .select('id,order_number,total_iqd,status')
@@ -164,17 +205,10 @@ Deno.serve(async (req) => {
       throw iErr;
     }
 
-    if (receiptData) {
-      const binary = atob(receiptData);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      if (bytes.byteLength > 5 * 1024 * 1024) {
-        await supabase.from('orders').delete().eq('id', order.id);
-        return json({ error: 'حجم صورة القسيمة أكبر من 5 ميغابايت.' }, 400);
-      }
+    if (receiptData && receiptBytes) {
       const ext = receiptMime === 'image/jpeg' ? 'jpg' : receiptMime === 'image/png' ? 'png' : 'webp';
       const receiptPath = order.id + '/' + crypto.randomUUID() + '.' + ext;
-      const { error: uploadError } = await supabase.storage.from('payment-receipts').upload(receiptPath, bytes, { contentType: receiptMime, upsert: false });
+      const { error: uploadError } = await supabase.storage.from('payment-receipts').upload(receiptPath, receiptBytes, { contentType: receiptMime, upsert: false });
       if (uploadError) {
         await supabase.from('orders').delete().eq('id', order.id);
         throw uploadError;
@@ -186,6 +220,9 @@ Deno.serve(async (req) => {
         throw receiptUpdateError;
       }
     }
+
+    // Coupon reservation becomes a consumed usage only after the order and receipt are persisted.
+    reservedCoupon = null;
 
     // Notify the private KIX Telegram bot after the order and any receipt are safely stored.
     // Notification failure must not undo a valid customer order.
@@ -202,6 +239,10 @@ Deno.serve(async (req) => {
 
     return json({ order });
   } catch (err) {
+    if (adminClient && reservedCoupon) {
+      await releaseCoupon(adminClient, reservedCoupon);
+      reservedCoupon = null;
+    }
     console.error('create-order failed:', err);
     return json({ error: err instanceof Error ? err.message : 'تعذر تسجيل الطلب.' }, 500);
   }
