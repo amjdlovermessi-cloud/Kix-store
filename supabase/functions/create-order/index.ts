@@ -23,6 +23,15 @@ async function releaseCoupon(client: any, code: string) {
   if (error) console.error('Failed to release coupon reservation:', error.message);
 }
 
+async function deleteOrderForRollback(client: any, orderId: string): Promise<boolean> {
+  const { error } = await client.from('orders').delete().eq('id', orderId);
+  if (error) {
+    console.error('Could not roll back incomplete order:', error.message);
+    return false;
+  }
+  return true;
+}
+
 Deno.serve(async (req) => {
   let adminClient: any = null;
   let reservedCoupon: string | null = null;
@@ -201,7 +210,7 @@ Deno.serve(async (req) => {
       rows.map(row => ({ ...row, order_id: order.id }))
     );
     if (iErr) {
-      await supabase.from('orders').delete().eq('id', order.id);
+      if (!await deleteOrderForRollback(supabase, order.id)) reservedCoupon = null;
       throw iErr;
     }
 
@@ -210,13 +219,13 @@ Deno.serve(async (req) => {
       const receiptPath = order.id + '/' + crypto.randomUUID() + '.' + ext;
       const { error: uploadError } = await supabase.storage.from('payment-receipts').upload(receiptPath, receiptBytes, { contentType: receiptMime, upsert: false });
       if (uploadError) {
-        await supabase.from('orders').delete().eq('id', order.id);
+        if (!await deleteOrderForRollback(supabase, order.id)) reservedCoupon = null;
         throw uploadError;
       }
       const { error: receiptUpdateError } = await supabase.from('orders').update({ payment_receipt_path: receiptPath }).eq('id', order.id);
       if (receiptUpdateError) {
-        await supabase.storage.from('payment-receipts').remove([receiptPath]);
-        await supabase.from('orders').delete().eq('id', order.id);
+        if (!await deleteOrderForRollback(supabase, order.id)) reservedCoupon = null;
+        else await supabase.storage.from('payment-receipts').remove([receiptPath]);
         throw receiptUpdateError;
       }
     }
