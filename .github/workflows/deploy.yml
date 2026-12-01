@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract customer feature source
         run: unzip -oq security/customer-suite-source.zip -d .
+      - name: Lint SQL migrations
+        run: python security/lint_sql.py
       - name: Test brand refresh patch
         run: python security/test_brand_refresh.py
       - name: Test marketplace refinement patch
