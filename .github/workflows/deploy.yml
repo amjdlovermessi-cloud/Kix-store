@@ -25,6 +25,8 @@ jobs:
         run: python security/test_staff_admin.py
       - name: Test product sorting regression
         run: python security/test_product_sorting.py
+      - name: Test coupon checkout and security hardening
+        run: python security/test_coupon_server_integration.py
       - name: Check project archive
         id: archive
         run: |
