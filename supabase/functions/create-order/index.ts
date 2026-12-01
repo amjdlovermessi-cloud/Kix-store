@@ -23,6 +23,12 @@ async function releaseCoupon(client: any, code: string) {
   if (error) console.error('Failed to release coupon reservation:', error.message);
 }
 
+async function hmacSha256Hex(secret: string, message: string): Promise<string> {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const signature = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(message));
+  return Array.from(new Uint8Array(signature), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
 async function deleteOrderForRollback(client: any, orderId: string): Promise<boolean> {
   const { error } = await client.from('orders').delete().eq('id', orderId);
   if (error) {
@@ -236,10 +242,17 @@ Deno.serve(async (req) => {
     // Notify the private KIX Telegram bot after the order and any receipt are safely stored.
     // Notification failure must not undo a valid customer order.
     try {
+      const notificationBody = JSON.stringify({ order_id: order.id });
+      const notificationTimestamp = Date.now().toString();
+      const notificationSignature = await hmacSha256Hex(serviceRoleKey, `${notificationTimestamp}.${notificationBody}`);
       const notifyResponse = await fetch('https://ai-assistant-telegram-4i2z.vercel.app/api/kix-order-notification', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ order_id: order.id })
+        headers: {
+          'content-type': 'application/json',
+          'x-kix-timestamp': notificationTimestamp,
+          'x-kix-signature': `sha256=${notificationSignature}`
+        },
+        body: notificationBody
       });
       if (!notifyResponse.ok) console.error('Telegram order notification returned', notifyResponse.status);
     } catch (notifyError) {
