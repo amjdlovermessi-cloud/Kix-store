@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 import re
 import sys
 
@@ -9,9 +10,13 @@ if not index.is_file():
 
 repo_root = Path(__file__).resolve().parent.parent
 stylesheet = repo_root / "kix-marketplace-refinement.css"
+palette_source = repo_root / "kix-vibrant-palette.css"
 if not stylesheet.is_file():
     raise SystemExit(f"Missing marketplace stylesheet: {stylesheet}")
+if not palette_source.is_file():
+    raise SystemExit(f"Missing vibrant palette stylesheet: {palette_source}")
 (site / "kix-marketplace-refinement.css").write_bytes(stylesheet.read_bytes())
+(site / "kix-vibrant-palette.css").write_bytes(palette_source.read_bytes())
 
 html = index.read_text(encoding="utf-8")
 html = html.replace(
@@ -39,12 +44,29 @@ if "marketplace-board" not in html:
     if count != 1:
         raise SystemExit("Marketplace refinement: homepage hero visual was not found")
 
-# The new shared stylesheet controls the footer cards, so remove their legacy red inline styles.
 html = re.sub(r'<style>\.kix-instagram-footer\{[\s\S]*?</style>', '', html, count=1)
 html = re.sub(r'<style>\.kix-social-footer\{[\s\S]*?</style>', '', html, count=1)
 
-css_tag = '<link rel="stylesheet" href="kix-marketplace-refinement.css?v=20261127-3">'
+css_tag = '<link rel="stylesheet" href="kix-marketplace-refinement.css?v=20261201-1">'
 if "kix-marketplace-refinement.css" not in html:
     html = re.sub(r'</head\s*>', css_tag + "\n</head>", html, count=1, flags=re.I)
 index.write_text(html, encoding="utf-8")
-print("Marketplace refinement installed: clean mascot hero, broader messaging, and shared footer styling.")
+
+# Load the vibrant palette last on every page so it consistently overrides legacy colors.
+for page in sorted(site.rglob("*.html")):
+    page_html = page.read_text(encoding="utf-8")
+    relative = Path(os.path.relpath(site / "kix-vibrant-palette.css", page.parent)).as_posix()
+    tag = f'<link rel="stylesheet" href="{relative}?v=20261201-1">'
+    if "kix-vibrant-palette.css" in page_html:
+        page_html = re.sub(
+            r'<link\b[^>]*href=["\'][^"\']*kix-vibrant-palette\.css[^"\']*["\'][^>]*>',
+            tag, page_html, count=1, flags=re.I
+        )
+    else:
+        if not re.search(r'</head\s*>', page_html, flags=re.I):
+            print(f"Skipping HTML verification fragment without a head: {page.relative_to(site)}")
+            continue
+        page_html = re.sub(r'</head\s*>', tag + "\n</head>", page_html, count=1, flags=re.I)
+    page.write_text(page_html, encoding="utf-8")
+
+print("Marketplace refinement and vibrant palette installed across all storefront and admin pages.")
