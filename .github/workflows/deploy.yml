@@ -27,6 +27,8 @@ jobs:
         run: python security/test_storefront_experience.py
       - name: Test staff permissions and mobile owner link
         run: python security/test_staff_admin.py
+      - name: Test owner transfer injection
+        run: python security/test_owner_transfer.py
       - name: Test product sorting regression
         run: python security/test_product_sorting.py
       - name: Test coupon checkout and security hardening
