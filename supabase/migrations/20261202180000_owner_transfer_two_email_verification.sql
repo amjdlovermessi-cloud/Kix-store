@@ -6,10 +6,9 @@ security invoker
 set search_path = public
 as $$
 declare
-  v_role text;
   v_rows integer;
 begin
-  if current_setting('request.jwt.claim.role', true) <> 'service_role' then
+  if coalesce(current_setting('request.jwt.claim.role', true), '') <> 'service_role' then
     raise exception 'عملية نقل الملكية تتطلب صلاحية خادم موثوقة.';
   end if;
   if p_old_owner_id is null or p_new_owner_id is null or p_old_owner_id = p_new_owner_id then
