@@ -1,6 +1,5 @@
 from pathlib import Path
 import os
-import re
 import sys
 
 site = Path(sys.argv[1]).resolve()
@@ -24,11 +23,11 @@ for page in sorted(site.rglob("*.html")):
     js_tag = f'<script src="{js_rel}?v=20261202-1" defer></script>'
 
     if "kix-customer-support.css" not in html:
-        html = html.replace("</head>", css_tag + "\\n</head>", 1)
+        html = html.replace("</head>", css_tag + "\n</head>", 1)
     if "kix-customer-support.js" not in html:
         if "</body>" in html.lower():
             pos = html.lower().rfind("</body>")
-            html = html[:pos] + js_tag + "\\n" + html[pos:]
+            html = html[:pos] + js_tag + "\n" + html[pos:]
         else:
             html += js_tag
     page.write_text(html, encoding="utf-8")
