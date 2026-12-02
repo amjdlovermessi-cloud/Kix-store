@@ -1,0 +1,38 @@
+/* KIX Store digital-commerce system: midnight navy, electric cyan, restrained violet. */
+:root{
+ --kix-bg:#080D1B;--kix-panel:#10182A;--kix-panel-2:#151F34;
+ --kix-cyan:#00D9FF;--kix-blue:#287BFF;--kix-violet:#8B5CF6;
+ --kix-white:#F7FAFF;--kix-muted:#A7B2C6;--kix-line:rgba(185,205,235,.14);
+ --kix-red:#FF2638;--kix-radius:18px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:var(--kix-bg)!important;color:var(--kix-white)!important}
+body::before{background:radial-gradient(ellipse at 85% 0,rgba(0,217,255,.12),transparent 34%),radial-gradient(ellipse at 8% 38%,rgba(139,92,246,.10),transparent 38%)!important}
+.site-header,.header,.navbar{background:rgba(8,13,27,.94)!important;border-bottom:1px solid var(--kix-line)!important;backdrop-filter:blur(18px)}
+.brand b,.main-nav a:hover,.section-title em,.hero h1 em{color:var(--kix-cyan)!important}
+.hero{background:linear-gradient(125deg,#142443 0%,#101B32 58%,#171A3A 100%)!important;border:1px solid rgba(0,217,255,.2)!important;box-shadow:0 24px 70px rgba(0,0,0,.28),0 0 40px rgba(0,217,255,.06)!important}
+.hero .eyebrow,.eyebrow{color:var(--kix-cyan)!important}
+.btn.primary,.btn-primary,.button-primary,button.primary,[type=submit],.hero .btn-primary{background:linear-gradient(110deg,var(--kix-cyan),#568BFF 58%,var(--kix-violet))!important;color:#071226!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 10px 28px rgba(0,217,255,.16)!important;font-weight:800!important}
+.product-card,.category-card,.feature-card,.coupon-card,.kix-detail-card,.kix-policy-card{background:linear-gradient(155deg,#17233B,#10182A)!important;border:1px solid var(--kix-line)!important;border-radius:var(--kix-radius)!important;box-shadow:0 14px 38px rgba(0,0,0,.2)!important}
+.product-card:hover,.category-card:hover,.feature-card:hover{border-color:rgba(0,217,255,.45)!important;box-shadow:0 20px 48px rgba(0,0,0,.3),0 0 24px rgba(0,217,255,.08)!important}
+.product-card .price,.product-info .price,.kix-detail-price,.total-line strong{color:#8CEBFF!important}
+.product-image{background:radial-gradient(circle at 50% 35%,#293B61,#111B31 72%)!important}
+.add-cart,.cart-button{border-radius:12px!important}
+input,select,textarea{background:#0C1425!important;color:var(--kix-white)!important;border:1px solid rgba(185,205,235,.22)!important;border-radius:12px!important}
+input:focus,select:focus,textarea:focus{border-color:var(--kix-cyan)!important;box-shadow:0 0 0 3px rgba(0,217,255,.12)!important}
+:focus-visible{outline:2px solid var(--kix-cyan)!important;outline-offset:3px}
+.announcement{background:linear-gradient(90deg,#111A32,#10283B,#171B3B)!important;border-bottom:1px solid rgba(0,217,255,.18)!important}
+.announcement b,.pulse{color:var(--kix-cyan)!important}
+.trust-strip,.how-section,.contact-section,.kix-trust-panel,.kix-public-panel{border-color:var(--kix-line)!important;background:linear-gradient(120deg,#14223D,#11192E 62%,#1A1939)!important}
+.steps article,.kix-stat,.kix-review-form{background:rgba(255,255,255,.035)!important;border-color:var(--kix-line)!important}
+.kix-stat strong{color:var(--kix-cyan)!important}
+footer,.footer{background:#070B16!important;border-top:1px solid var(--kix-line)!important}
+.kix-footer-links a:hover,.kix-policy-card h2{color:var(--kix-cyan)!important}
+.kix-catalog-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
+.kix-results-count{color:var(--kix-muted);font-size:12px;padding:8px 11px;border:1px solid var(--kix-line);border-radius:10px;background:rgba(255,255,255,.025)}
+.kix-clear-filters{min-height:38px;padding:8px 12px;border:1px solid rgba(0,217,255,.28);border-radius:10px;background:rgba(0,217,255,.07);color:#B8F4FF;font-size:12px;font-weight:700}
+.kix-clear-filters:hover{background:rgba(0,217,255,.14)}
+.kix-back-top{position:fixed;z-index:120;inset-inline-end:18px;bottom:20px;width:44px;height:44px;border:1px solid rgba(0,217,255,.3);border-radius:14px;background:rgba(15,28,49,.94);color:var(--kix-cyan);font-size:20px;box-shadow:0 8px 28px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.kix-back-top.is-visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+@media(max-width:700px){.kix-catalog-tools{gap:7px}.kix-results-count{font-size:11px}.kix-back-top{inset-inline-end:12px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
