@@ -13,13 +13,13 @@ for page in sorted(site.rglob('*.html')):
  rel=Path(os.path.relpath(site/'kix-nexus-store.css',page.parent)).as_posix()
  tag=f'<link rel="stylesheet" href="{rel}?v=20261202-1">'
  if 'kix-nexus-store.css' in html:
-  html=re.sub(r'<link\\b[^>]*href=["\\'][^"\\']*kix-nexus-store\\.css[^"\\']*["\\'][^>]*>',tag,html,count=1,flags=re.I)
- elif re.search(r'</head\\s*>',html,re.I):
-  html=re.sub(r'</head\\s*>',tag+'\\n</head>',html,count=1,flags=re.I)
+  html=re.sub(r'<link\b[^>]*href=["\'][^"\']*kix-nexus-store\.css[^"\']*["\'][^>]*>',tag,html,count=1,flags=re.I)
+ elif re.search(r'</head\s*>',html,re.I):
+  html=re.sub(r'</head\s*>',tag+'\n</head>',html,count=1,flags=re.I)
  page.write_text(html,encoding='utf-8')
 html=index.read_text(encoding='utf-8')
 script='<script src="kix-storefront-tools.js?v=20261202-1" defer></script>'
 if 'kix-storefront-tools.js' not in html:
- html=re.sub(r'</head\\s*>',script+'\\n</head>',html,count=1,flags=re.I)
+ html=re.sub(r'</head\s*>',script+'\n</head>',html,count=1,flags=re.I)
 index.write_text(html,encoding='utf-8')
 print('KIX experience upgrade installed across storefront and admin HTML pages.')
