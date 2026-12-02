@@ -62,6 +62,7 @@ jobs:
           python security/patch_product_order_counts.py site
           python security/patch_gallery_upload.py site
           python security/patch_staff_admin.py site
+          python security/patch_owner_transfer.py site
           python security/patch_info_pages.py site
           python security/patch_payment_experience.py site
           cp kix-product-detail.js site/kix-product-detail.js
@@ -123,8 +124,10 @@ jobs:
           node --check site/kix-commerce-enhancements.js
           node --check site/kix-payment-experience.js
           node --check site/kix-product-order-counts.js
+          node --check site/kix-owner-transfer.js
           test -f site/kix-product-order-counts.css
           grep -q 'get_public_product_stats' site/kix-product-order-counts.js
+          grep -q 'kix-owner-transfer.js' site/owner.html
           grep -q 'receipt_data:f.get' site/store.js
           grep -q 'customer_contact:f.get' site/store.js
           grep -q 'name="customer_contact"' site/index.html
