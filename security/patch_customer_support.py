@@ -24,10 +24,11 @@ for page in sorted(site.rglob("*.html")):
     js_tag = f'<script src="{js_rel}?v=20261202-1" defer></script>'
 
     if "kix-customer-support.css" not in html:
-        html = re.sub(r"</head\\s*>", css_tag + "\\n</head>", html, count=1, flags=re.I)
+        html = html.replace("</head>", css_tag + "\\n</head>", 1)
     if "kix-customer-support.js" not in html:
-        if re.search(r"</body\\s*>", html, re.I):
-            html = re.sub(r"</body\\s*>", js_tag + "\\n</body>", html, count=1, flags=re.I)
+        if "</body>" in html.lower():
+            pos = html.lower().rfind("</body>")
+            html = html[:pos] + js_tag + "\\n" + html[pos:]
         else:
             html += js_tag
     page.write_text(html, encoding="utf-8")
