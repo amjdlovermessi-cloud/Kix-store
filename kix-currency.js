@@ -4,7 +4,7 @@
   window.__KIX_CURRENCY_READY__ = true;
 
   // Official public-facing rate: 1 USD = 1,520 IQD.
-  const IQD_PER_USD = 1520;
+  const IQD_PER_USD = 1552;
   const STORAGE_KEY = 'kix-display-currency';
   let currency = localStorage.getItem(STORAGE_KEY) === 'USD' ? 'USD' : 'IQD';
   const originals = new WeakMap();
@@ -90,7 +90,7 @@
       button.setAttribute('aria-label', currency === 'IQD' ? 'Switch prices to US dollars' : 'Switch prices to Iraqi dinars');
     }
     const note = document.querySelector('.kix-currency-note');
-    if (note) note.textContent = 'سعر التحويل: 1 دولار = ' + IQD_PER_USD.toLocaleString('en-US') + ' دينار، وفق سعر بيع الدولار للجمهور المعلن من البنك المركزي العراقي.';
+    if (note) note.textContent = 'سعر التحويل المعتمد: 1 دولار = ' + IQD_PER_USD.toLocaleString('en-US') + ' دينار عراقي.';
   }
 
   function mountControl() {
