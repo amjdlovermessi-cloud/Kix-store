@@ -13,9 +13,9 @@ with tempfile.TemporaryDirectory(prefix="kix-support-") as tmp:
         shutil.copy2(root / name, base / name)
 
     site = base / "site"
-    (site / "assets").mkdir(parents=True)
+    (site / "pages").mkdir(parents=True)
     (site / "index.html").write_text("<html><head></head><body><main>Store</main></body></html>", encoding="utf-8")
-    (site / "contact.html").write_text("<html><head></head><body>Contact</body></html>", encoding="utf-8")
+    (site / "pages" / "contact.html").write_text("<html><head></head><body>Contact</body></html>", encoding="utf-8")
     (site / "owner.html").write_text("<html><head></head><body>Owner</body></html>", encoding="utf-8")
     (site / "admin").mkdir()
     (site / "admin" / "index.html").write_text("<html><head></head><body>Admin</body></html>", encoding="utf-8")
@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory(prefix="kix-support-") as tmp:
     subprocess.run(command, check=True, capture_output=True, text=True)
 
     home = (site / "index.html").read_text(encoding="utf-8")
-    contact = (site / "contact.html").read_text(encoding="utf-8")
+    contact = (site / "pages" / "contact.html").read_text(encoding="utf-8")
     assert 'kix-customer-support.css?v=20261202-1' in home
     assert 'kix-customer-support.js?v=20261202-1' in home
     assert '../kix-customer-support.css?v=20261202-1' in contact
