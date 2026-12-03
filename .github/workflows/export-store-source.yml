@@ -1,0 +1,18 @@
+name: Export KIX Store source archive
+on:
+  push:
+    branches: [main]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kix-store-source-archive
+          path: Kix-Store-Ready-to-Upload.zip
+          if-no-files-found: error
+          retention-days: 1
