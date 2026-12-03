@@ -29,8 +29,8 @@ supabase functions deploy create-order --no-verify-jwt
 
 ## الروابط
 
-- المتجر: https://amjdlovermessi-cloud.github.io/Kix-store/
-- لوحة الإدارة: https://amjdlovermessi-cloud.github.io/Kix-store/owner.html
+- المتجر: https://kix-store.iq/
+- لوحة الإدارة: https://kix-store.iq/owner.html
 
 
 ## Customer experience additions (redesign branch)
@@ -47,3 +47,8 @@ The additive database migration is applied to the connected Supabase project. Th
 ## Storefront publishing
 
 The commerce experience patch is applied after the customer suite during GitHub Pages deployment. Its asset source files live at the repository root.
+
+
+## Official domain
+
+The intended canonical storefront domain is https://kix-store.iq/. GitHub Pages deployment writes `kix-store.iq` to the published `CNAME` file. Domain registration and DNS activation must be completed with an accredited Iraqi `.iq` registrar before the custom domain becomes reachable.
