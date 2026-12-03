@@ -73,6 +73,7 @@ jobs:
           python security/patch_seo.py site
           python security/patch_marketplace_refinement.py site
           python security/patch_storefront_experience.py site
+          printf 'kix-store.iq\n' > site/CNAME
           python - <<'PY'
           from pathlib import Path
           root = Path("site")
@@ -147,7 +148,9 @@ jobs:
           grep -q 'kixStoreStructuredData' site/index.html
           grep -q 'rel="canonical"' site/index.html
           test -s site/sitemap.xml
-          grep -q 'Sitemap: https://kixstore.fluxcast.dev/sitemap.xml' site/robots.txt
+          grep -q 'Sitemap: https://kix-store.iq/sitemap.xml' site/robots.txt
+          grep -qx 'kix-store.iq' site/CNAME
+          ! grep -Rni --exclude='*.map' 'kixstore.fluxcast.dev' site
       - uses: actions/upload-pages-artifact@v3
         if: steps.archive.outputs.exists == 'true'
         with:
