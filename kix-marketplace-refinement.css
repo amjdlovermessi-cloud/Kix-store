@@ -81,18 +81,22 @@ body{background-color:var(--market-ink)!important}
 .kix-instagram-footer a,.kix-social-footer a{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;width:auto!important;max-width:100%!important;height:auto!important;min-height:42px!important;padding:8px 13px!important;flex:0 1 auto!important}
 .kix-instagram-footer a svg,.kix-instagram-footer a img,.kix-social-footer a svg,.kix-social-footer a img{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;max-width:22px!important;max-height:22px!important;flex-basis:22px!important}
 
-/* KIX mascot returns as a static hero character, recolored for the new palette. */
+/* Lightweight category artwork replaces the animated mascot in the hero. */
 .marketplace-board-feature{min-height:172px!important;overflow:hidden}
-.marketplace-orbit-art.mascot-art{width:150px!important;height:166px!important;flex:0 0 150px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
-.marketplace-orbit-art.mascot-art:before,.marketplace-orbit-art.mascot-art:after{display:none!important}
-.marketplace-orbit-art.mascot-art img{display:block;width:100%;height:100%;object-fit:contain;filter:hue-rotate(150deg) saturate(.92) drop-shadow(0 8px 18px rgba(56,189,248,.2));}
+.marketplace-orbit-art.marketplace-icons{width:150px!important;height:132px!important;flex:0 0 150px!important;display:grid!important;grid-template-columns:repeat(2,58px);grid-template-rows:repeat(2,45px);gap:8px;align-content:center;justify-content:center;overflow:visible!important}
+.marketplace-orbit-art.marketplace-icons:before{width:112px;height:112px;border-color:rgba(56,189,248,.22)!important}
+.marketplace-orbit-art.marketplace-icons:after{width:132px;height:78px;border-color:rgba(167,139,250,.22)!important}
+.marketplace-icon-card{position:relative;z-index:1;display:grid;place-items:center;border:1px solid rgba(56,189,248,.34);border-radius:12px;background:linear-gradient(145deg,rgba(56,189,248,.2),rgba(17,31,55,.96));color:#C9F5FF;font:800 10px 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.08em;box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.12)}
+.marketplace-icon-card.violet{border-color:rgba(167,139,250,.4);background:linear-gradient(145deg,rgba(167,139,250,.22),rgba(25,24,57,.96));color:#E3D8FF}
+.marketplace-icon-card.mint{grid-column:1 / 3;width:100%;border-color:rgba(52,211,153,.34);background:linear-gradient(100deg,rgba(52,211,153,.17),rgba(17,31,55,.96));color:#C5FFE9}
 @media(max-width:640px){
  .marketplace-board-feature{min-height:145px!important}
- .marketplace-orbit-art.mascot-art{width:112px!important;height:138px!important;flex-basis:112px!important;transform:none!important}
+ .marketplace-orbit-art.marketplace-icons{width:112px!important;height:112px!important;flex-basis:112px!important;grid-template-columns:repeat(2,43px);grid-template-rows:repeat(2,36px);gap:6px}
 }
 @media(max-width:370px){
  .marketplace-feature-copy strong{font-size:16px!important}
- .marketplace-orbit-art.mascot-art{width:92px!important;height:122px!important;flex-basis:92px!important}
+ .marketplace-orbit-art.marketplace-icons{width:92px!important;height:102px!important;flex-basis:92px!important;grid-template-columns:repeat(2,36px);grid-template-rows:repeat(2,31px);gap:5px}
+ .marketplace-icon-card{font-size:8px}
 }
 
 /* Product detail: prevent long URLs, descriptions and fact values from widening the mobile card. */
