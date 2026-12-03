@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 import sys
 
 site = Path(sys.argv[1]).resolve()
-base = "https://kixstore.fluxcast.dev"
+base = "https://kix-store.iq"
 pages = {
     "index.html": ("KIX Store | متجر المنتجات الرقمية والألعاب والاشتراكات في العراق", "تسوّق بطاقات الألعاب والاشتراكات والشحن والخدمات الرقمية في KIX Store. أسعار واضحة، طلب سهل، ودعم للزبائن داخل العراق."),
     "about.html": ("من نحن | KIX Store", "تعرف على KIX Store، متجرك للمنتجات الرقمية وبطاقات الألعاب والاشتراكات وخدمات الشحن في العراق."),
