@@ -17,6 +17,9 @@ with tempfile.TemporaryDirectory(prefix="kix-market-test-") as tmp:
     html = (site / "index.html").read_text(encoding="utf-8")
     admin = (nested / "index.html").read_text(encoding="utf-8")
     assert "marketplace-board" in html
+    assert "marketplace-icons" in html
+    assert "mascot-art" not in html
+    assert "kix-mascot-3d.png" not in html
     assert "kix-marketplace-refinement.css?v=20261201-1" in html
     assert "kix-vibrant-palette.css?v=20261201-1" in html
     assert "وجهتك لكل ما هو رقمي" in html
