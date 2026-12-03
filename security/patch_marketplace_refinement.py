@@ -34,7 +34,7 @@ html = html.replace('اختَر منتجك وأضفه إلى السلة.', 'من
 
 board = """<div class="hero-visual marketplace-board" aria-label="مجالات المتجر الرقمية">
         <div class="marketplace-board-head"><span>YOUR DIGITAL WORLD</span><b>01 / 05</b></div>
-        <div class="marketplace-board-feature"><div class="marketplace-feature-copy"><small>DISCOVER MORE</small><strong>مساحة واحدة<br>لاحتمالات أكثر</strong><span>اختَر. استمتع. أنجز.</span></div><div class="marketplace-orbit-art mascot-art" aria-hidden="true"><img src="assets/kix-mascot-3d.png" alt=""></div></div>
+        <div class="marketplace-board-feature"><div class="marketplace-feature-copy"><small>DISCOVER MORE</small><strong>مساحة واحدة<br>لاحتمالات أكثر</strong><span>اختَر. استمتع. أنجز.</span></div><div class="marketplace-orbit-art marketplace-icons" aria-hidden="true"><span class="marketplace-icon-card">GAME</span><span class="marketplace-icon-card violet">AI</span><span class="marketplace-icon-card mint">PLAY</span></div></div>
       </div>"""
 if "marketplace-board" not in html:
     html, count = re.subn(
