@@ -4,3 +4,5 @@
 .kix-bulk-order-actions-near-search{margin:8px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.kix-bulk-order-actions button.pending{background:#a87924}.kix-bulk-order-actions button{white-space:nowrap}@media(max-width:600px){.kix-bulk-order-actions-near-search{gap:6px;padding:9px}.kix-bulk-order-actions-near-search button{font-size:12px;padding:8px 9px}}
 
 .kix-order-search-toolbar{display:flex;align-items:center;gap:10px;width:100%;flex-wrap:wrap}.kix-order-search-toolbar>*{min-width:0}.kix-order-search-toolbar .kix-bulk-order-actions{flex:1 1 300px;margin:0 0 12px}@media(max-width:600px){.kix-order-search-toolbar{align-items:stretch;gap:6px}.kix-order-search-toolbar .kix-bulk-order-actions{flex-basis:100%}}
+
+.kix-order-search-toolbar{display:flex;align-items:center;gap:10px;width:100%;flex-wrap:wrap}.kix-order-search-toolbar>*{min-width:0}.kix-order-search-toolbar .kix-bulk-order-actions{flex:1 1 300px;margin:0 0 12px}.kix-bulk-order-actions button.pending{background:#a87924}@media(max-width:600px){.kix-order-search-toolbar{align-items:stretch;gap:6px}.kix-order-search-toolbar .kix-bulk-order-actions{flex-basis:100%}}
