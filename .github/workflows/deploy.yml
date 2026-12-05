@@ -25,6 +25,8 @@ jobs:
         run: python security/test_marketplace_refinement.py
       - name: Test storefront experience upgrade
         run: python security/test_storefront_experience.py
+      - name: Test owner content features
+        run: python security/test_owner_content.py
       - name: Test staff permissions and mobile owner link
         run: python security/test_staff_admin.py
       - name: Test owner transfer injection
@@ -73,6 +75,7 @@ jobs:
           python security/patch_seo.py site
           python security/patch_marketplace_refinement.py site
           python security/patch_storefront_experience.py site
+          python security/patch_owner_content.py site
           printf 'kix-store.iq\n' > site/CNAME
           python - <<'PY'
           from pathlib import Path
@@ -130,7 +133,11 @@ jobs:
           node --check site/kix-payment-experience.js
           node --check site/kix-product-order-counts.js
           node --check site/kix-owner-transfer.js
+          node --check site/kix-owner-content.js
+          node --check site/kix-store-content.js
           test -f site/kix-product-order-counts.css
+          test -f site/kix-owner-content.css
+          test -f site/kix-store-content.css
           grep -q 'get_public_product_stats' site/kix-product-order-counts.js
           grep -q 'kix-owner-transfer.js' site/owner.html
           grep -q 'receipt_data:f.get' site/store.js
