@@ -1,0 +1,170 @@
+name: Build Kix Store Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Kix-Store-Ready-to-Upload.zip'
+      - 'security/**'
+      - 'assets/**'
+      - '.github/workflows/build-android.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kix-android-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare the exact production storefront
+        run: |
+          set -euo pipefail
+          test -s Kix-Store-Ready-to-Upload.zip
+          unzip -oq security/customer-suite-source.zip -d .
+          python security/lint_sql.py
+          python security/test_brand_refresh.py
+          python security/test_marketplace_refinement.py
+          python security/test_storefront_experience.py
+          python security/test_owner_content.py
+          python security/test_bulk_order_actions.py
+          python security/test_staff_admin.py
+          python security/test_owner_transfer.py
+          python security/test_customer_support.py
+          python security/test_product_sorting.py
+          python security/test_coupon_server_integration.py
+          mkdir site
+          unzip -q Kix-Store-Ready-to-Upload.zip -d site
+          mkdir -p site/assets/iptv
+          cp assets/iptv/*.svg site/assets/iptv/
+          python security/patch_checkout.py site
+          python security/patch_public_features.py site
+          python security/patch_coupons.py site
+          python security/patch_order_details.py site
+          python security/patch_new_features.py site
+          python security/patch_jrk_supplier.py site
+          python security/patch_performance_accessibility.py site
+          python security/patch_brand_refresh.py site
+          python security/patch_customer_suite.py site
+          python security/patch_commerce_experience.py site
+          python security/patch_product_order_counts.py site
+          python security/patch_gallery_upload.py site
+          python security/patch_staff_admin.py site
+          python security/patch_owner_transfer.py site
+          python security/patch_info_pages.py site
+          python security/patch_payment_experience.py site
+          cp kix-product-detail.js site/kix-product-detail.js
+          python security/patch_seo.py site
+          python security/patch_marketplace_refinement.py site
+          python security/patch_storefront_experience.py site
+          python security/patch_owner_content.py site
+          cp favicon.svg site/favicon.svg
+          CONFIG_FILE="$(find site -type f -name config.js -print -quit)"
+          if [ -z "$CONFIG_FILE" ]; then CONFIG_FILE="site/config.js"; fi
+          cat > "$CONFIG_FILE" <<'EOF'
+          window.KIX_CONFIG = {
+            supabaseUrl: 'https://xtewgkfwivdonaaozbkc.supabase.co',
+            supabaseAnonKey: 'sb_publishable_auPgBHC9OjfYI8tMCkG0Jg_lJ0Uvh82',
+            currency: 'IQD',
+            whatsapp: '9647751689317',
+            telegram: 'kixstore1'
+          };
+          EOF
+          test -s site/index.html
+          test -s site/owner.html
+          test -s site/store.js
+          node --check site/store.js
+          node --check site/kix-owner-transfer.js
+          node --check site/kix-owner-content.js
+          grep -q 'kix-owner-transfer.js' site/owner.html
+          grep -q 'receipt_data:f.get' site/store.js
+          grep -q 'customer_contact:f.get' site/store.js
+          grep -q 'get_public_product_stats' site/kix-product-order-counts.js
+          test -s site/payment.html
+          test -s site/guarantee.html
+          test -s site/faq.html
+          test -s site/about.html
+          test -s site/contact.html
+          test -s site/how-to-order.html
+          mkdir -p www
+          cp -a site/. www/
+
+      - name: Create Capacitor Android project
+        run: |
+          cat > package.json <<'EOF'
+          {
+            "name": "kix-store-android",
+            "version": "1.0.0",
+            "private": true,
+            "description": "Kix Store customer and owner Android application",
+            "scripts": {
+              "android:sync": "cap sync android",
+              "android:build": "cd android && ./gradlew assembleDebug"
+            },
+            "dependencies": {
+              "@capacitor/android": "^7.4.3",
+              "@capacitor/core": "^7.4.3"
+            },
+            "devDependencies": {
+              "@capacitor/cli": "^7.4.3"
+            }
+          }
+          EOF
+          cat > capacitor.config.ts <<'EOF'
+          import type { CapacitorConfig } from '@capacitor/cli';
+
+          const config: CapacitorConfig = {
+            appId: 'com.kixstore.app',
+            appName: 'Kix Store',
+            webDir: 'www',
+            bundledWebRuntime: false,
+            android: {
+              allowMixedContent: false
+            },
+            server: {
+              androidScheme: 'https'
+            }
+          };
+
+          export default config;
+          EOF
+          npm install --no-audit --no-fund
+          npx cap add android
+          npx cap sync android
+
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kix-Store-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
