@@ -120,7 +120,7 @@ jobs:
             "name": "kix-store-android",
             "version": "1.0.0",
             "private": true,
-            "description": "Kix Store customer and owner Android application",
+            "description": "Kix Store customer Android application",
             "scripts": {
               "android:sync": "cap sync android",
               "android:build": "cd android && ./gradlew assembleDebug"
@@ -143,6 +143,8 @@ jobs:
               "allowMixedContent": false
             },
             "server": {
+              "url": "https://kixstore.fluxcast.dev/",
+              "cleartext": false,
               "androidScheme": "https"
             }
           }
@@ -160,7 +162,7 @@ jobs:
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: Kix-Store-Android-APK
+          name: Kix-Store-Customer-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
