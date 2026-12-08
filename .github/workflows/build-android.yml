@@ -134,23 +134,18 @@ jobs:
             }
           }
           EOF
-          cat > capacitor.config.ts <<'EOF'
-          import type { CapacitorConfig } from '@capacitor/cli';
-
-          const config: CapacitorConfig = {
-            appId: 'com.kixstore.app',
-            appName: 'Kix Store',
-            webDir: 'www',
-            bundledWebRuntime: false,
-            android: {
-              allowMixedContent: false
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.kixstore.app",
+            "appName": "Kix Store",
+            "webDir": "www",
+            "android": {
+              "allowMixedContent": false
             },
-            server: {
-              androidScheme: 'https'
+            "server": {
+              "androidScheme": "https"
             }
-          };
-
-          export default config;
+          }
           EOF
           npm install --no-audit --no-fund
           npx cap add android
