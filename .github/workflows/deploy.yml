@@ -78,6 +78,7 @@ jobs:
           python security/patch_marketplace_refinement.py site
           python security/patch_storefront_experience.py site
           python security/patch_owner_content.py site
+          python security/patch_7le_redesign.py site
           printf 'kix-store.iq\n' > site/CNAME
           python - <<'PY'
           from pathlib import Path
