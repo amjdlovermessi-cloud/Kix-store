@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as tmp:
         "<!doctype html><html><head></head><body>Owner</body></html>",
         encoding="utf-8",
     )
-    (site / "asset.bin").write_bytes(b"\\xff\\xfe")
+    (site / "asset.bin").write_bytes(bytes([255, 254]))
 
     subprocess.run([sys.executable, str(PATCH), str(site)], check=True)
 
@@ -28,14 +28,14 @@ with tempfile.TemporaryDirectory() as tmp:
 
     index = (site / "index.html").read_text(encoding="utf-8")
     owner = (nested / "owner.html").read_text(encoding="utf-8")
-    assert index.count("kix-7le-redesign.css?v=1") == 1
-    assert index.count("kix-7le-redesign.js?v=1") == 1
-    assert "../kix-7le-redesign.css?v=1" in owner
+    assert index.count("kix-7le-redesign.css?v=2") == 1
+    assert index.count("kix-7le-redesign.js?v=2") == 1
+    assert "../kix-7le-redesign.css?v=2" in owner
     assert "kix-7le-redesign.js" not in owner
 
     subprocess.run([sys.executable, str(PATCH), str(site)], check=True)
     index = (site / "index.html").read_text(encoding="utf-8")
-    assert index.count("kix-7le-redesign.css?v=1") == 1
-    assert index.count("kix-7le-redesign.js?v=1") == 1
+    assert index.count("kix-7le-redesign.css?v=2") == 1
+    assert index.count("kix-7le-redesign.js?v=2") == 1
 
-print("7LE-inspired redesign patch tests passed.")
+print("KIX redesign patch tests passed.")
