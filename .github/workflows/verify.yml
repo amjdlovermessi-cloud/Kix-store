@@ -29,3 +29,5 @@ jobs:
         run: python security/test_product_sorting.py
       - name: Test coupon checkout and security hardening
         run: python security/test_coupon_server_integration.py
+      - name: Test KIX storefront redesign injection
+        run: python security/test_7le_redesign.py
