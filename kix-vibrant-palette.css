@@ -46,3 +46,102 @@ body::before{background:radial-gradient(ellipse at 88% 0%,rgba(54,216,255,.19),t
 footer,.footer{background:linear-gradient(180deg,#101A35,#090F21)!important;border-top-color:rgba(54,216,255,.2)!important}
 :focus-visible{outline-color:var(--kix-mint)!important;box-shadow:0 0 0 3px rgba(184,243,107,.14)!important}::selection{background:rgba(255,114,182,.34)!important;color:#fff!important}
 @media(prefers-reduced-motion:no-preference){.hero-mark{animation:kixGlowFloat 7s ease-in-out infinite}@keyframes kixGlowFloat{0%,100%{filter:drop-shadow(0 0 0 rgba(54,216,255,0))}50%{filter:drop-shadow(0 0 18px rgba(54,216,255,.16))}}}
+
+
+/* KIX Store identity 2026: red, black, orange, yellow and white. */
+:root{
+  --kix-ink:#080808!important;--kix-bg:#080808!important;
+  --kix-surface:#171717!important;--kix-surface-2:#202020!important;
+  --kix-blue:#E3262E!important;--kix-violet:#F47721!important;
+  --kix-mint:#FFC928!important;--kix-orange:#F47721!important;
+  --kix-cyan:#E3262E!important;--kix-pink:#E3262E!important;
+  --market-ink:#080808!important;--market-panel:#171717!important;
+  --market-blue:#E3262E!important;--market-violet:#F47721!important;
+  --market-mint:#FFC928!important;
+  --kix-line:rgba(255,255,255,.11)!important;
+  --kix-line-strong:rgba(255,255,255,.2)!important;
+  --market-line:rgba(255,255,255,.12)!important;
+}
+html,body{background:#080808!important;color:#fff!important}
+body::before{
+ background:radial-gradient(ellipse at 88% 0%,rgba(227,38,46,.16),transparent 34%),
+ radial-gradient(ellipse at 5% 38%,rgba(244,119,33,.09),transparent 34%),
+ linear-gradient(180deg,#101010 0%,#080808 55%,#050505 100%)!important;
+}
+.site-header,.header,.navbar,.announcement{
+ background:rgba(8,8,8,.96)!important;border-color:rgba(227,38,46,.28)!important;
+}
+.brand b,.brand span em,.main-nav a:hover,.nav-links a:hover,
+.section-title em,.hero h1 em,.hero-title em,.eyebrow,
+.section-title .eyebrow,.kix-footer-links a:hover{
+ color:#FFC928!important;
+}
+.hero,.hero-section,.main-banner,.banner,.marketplace-board{
+ background:radial-gradient(ellipse at 85% 15%,rgba(227,38,46,.18),transparent 42%),
+ linear-gradient(125deg,#242020 0%,#111 58%,#1b0b0b 100%)!important;
+ border:1px solid rgba(227,38,46,.32)!important;
+ box-shadow:0 22px 65px rgba(0,0,0,.48)!important;
+}
+.hero::after,.hero-section::after,.main-banner::after{
+ background:radial-gradient(ellipse,rgba(244,119,33,.14),transparent 68%)!important;
+}
+.category-card,.category-item,.product-card,.product,.feature-card,.coupon-card,
+.kix-detail-card,.steps article,.kix-public-panel,.kix-trust-panel,.contact-section{
+ background:linear-gradient(155deg,#1b1b1b,#101010)!important;
+ border-color:rgba(255,255,255,.1)!important;
+}
+.category-card:hover,.category-item:hover,.product-card:hover,.product:hover,
+.feature-card:hover,.review-card:hover{
+ border-color:rgba(227,38,46,.58)!important;
+ box-shadow:0 18px 44px rgba(227,38,46,.09)!important;
+}
+.product-image{background:linear-gradient(145deg,#242020,#111)!important}
+.product-card .price,.product-card .product-price,.product-info .price,
+.kix-detail-price,.total-line strong,.cart-row small,.payment-instructions strong,
+.kix-stat strong{color:#FFC928!important}
+.product-badge,.marketplace-glyph,.pulse{
+ background:linear-gradient(135deg,#F47721,#FFC928)!important;color:#160b05!important;
+}
+.add-cart,.cart-button,.kix-clear-filters{
+ background:rgba(227,38,46,.12)!important;border:1px solid rgba(227,38,46,.48)!important;
+ color:#fff!important;
+}
+.add-cart:hover,.cart-button:hover,.kix-clear-filters:hover{
+ background:#E3262E!important;color:#fff!important;
+}
+.btn.primary,.btn-primary,.button-primary,button.primary,[type=submit],
+.hero .btn-primary{
+ background:linear-gradient(110deg,#E3262E 0%,#F47721 100%)!important;
+ color:#fff!important;border:1px solid rgba(255,255,255,.12)!important;
+ box-shadow:0 9px 25px rgba(227,38,46,.22)!important;
+}
+.btn.secondary,.button-secondary,.btn-outline,.button-outline{
+ background:rgba(255,201,40,.09)!important;border:1px solid rgba(255,201,40,.4)!important;
+ color:#FFC928!important;
+}
+input,select,textarea{
+ background:#101010!important;color:#fff!important;border-color:rgba(255,255,255,.18)!important;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:#E3262E!important;box-shadow:0 0 0 3px rgba(227,38,46,.14)!important;
+}
+:focus-visible{outline:2px solid #FFC928!important;outline-offset:3px}
+::selection{background:rgba(227,38,46,.45)!important;color:#fff!important}
+.announcement b,.trust-strip b,.hero-note,.hero-chip-one,.hero-chip-two,.hero-chip-three{
+ color:#FFC928!important;
+}
+.trust-strip,.how-section,.steps article,.contact-section,.kix-public-panel,.kix-trust-panel{
+ border-color:rgba(255,255,255,.1)!important;
+}
+.trust-strip b,.steps i,.marketplace-glyph{
+ background:rgba(244,119,33,.14)!important;color:#F47721!important;
+}
+.kix-stat strong,.success-code{color:#FFC928!important}
+.order-status.paid,.order-status.completed{background:rgba(255,201,40,.14)!important;color:#FFC928!important}
+.order-status.cancelled{background:rgba(227,38,46,.16)!important;color:#ff777d!important}
+.toast{background:#191313!important;border-color:rgba(227,38,46,.32)!important}
+footer,.footer{background:#050505!important;border-top:1px solid rgba(227,38,46,.25)!important}
+.kix-footer-payment-methods,.kix-footer-payment-item{background:#111!important;border-color:rgba(255,255,255,.1)!important;color:#fff!important}
+@media(prefers-reduced-motion:no-preference){
+ .hero-mark{filter:drop-shadow(0 0 22px rgba(227,38,46,.16))}
+}
