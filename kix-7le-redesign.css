@@ -176,3 +176,56 @@ footer a:hover,.footer a:hover{color:#FFC928!important}
 .kix-footer-payment-methods,.kix-footer-payment-item{background:#111!important;border-color:rgba(255,255,255,.12)!important;color:#fff!important}
 :focus-visible{outline:2px solid #FFC928!important;outline-offset:3px}
 ::selection{background:rgba(227,38,46,.4)!important;color:#fff!important}
+
+
+/* Payment footer logo normalization: equal tiles, no crop, no remote-logo dependency. */
+.kix-footer-payment-methods{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-wrap:wrap!important;gap:14px!important;padding:22px 12px!important;
+}
+.kix-footer-payment-item{
+ display:flex!important;flex:0 1 96px!important;min-width:76px!important;max-width:96px!important;
+ flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+ gap:8px!important;padding:0!important;border:0!important;background:transparent!important;
+}
+.kix-footer-payment-item .kix-payment-brand,
+.kix-footer-payment-item img.kix-payment-brand,
+.kix-footer-payment-item .kix-payment-brand.asia,
+.kix-footer-payment-item .kix-payment-brand.super,
+.kix-footer-payment-item .kix-payment-brand.dizly,
+.kix-footer-payment-item .kix-payment-brand.usdt,
+.kix-footer-payment-item .kix-payment-brand.ton{
+ display:block!important;flex:0 0 76px!important;width:76px!important;height:76px!important;
+ min-width:76px!important;min-height:76px!important;max-width:76px!important;max-height:76px!important;
+ padding:9px!important;box-sizing:border-box!important;object-fit:contain!important;
+ object-position:center!important;border:1px solid rgba(255,255,255,.14)!important;
+ border-radius:15px!important;background:#fff!important;
+}
+.kix-footer-payment-item .kix-payment-brand.super,
+.kix-footer-payment-item .kix-payment-brand.dizly{object-fit:contain!important;padding:8px!important;background:#fff!important}
+.kix-footer-payment-item .kix-payment-brand.usdt,
+.kix-footer-payment-item .kix-payment-brand.ton{object-fit:contain!important;padding:13px!important;background:#fff!important}
+.kix-footer-payment-item .kix-payment-brand.asia{object-fit:contain!important;padding:8px!important;background:#fff!important}
+.kix-footer-payment-item .kix-payment-brand-fallback{
+ display:grid!important;place-items:center!important;flex:0 0 76px!important;
+ width:76px!important;height:76px!important;box-sizing:border-box!important;
+ border:1px solid rgba(255,255,255,.14)!important;border-radius:15px!important;
+ background:#E82228!important;color:#fff!important;font-size:12px!important;
+ font-weight:900!important;line-height:1.2!important;text-align:center!important;
+}
+.kix-footer-payment-item>b{display:block!important;font-size:12px!important;line-height:1.4!important;color:#f3f4f6!important;text-align:center!important}
+@media(max-width:560px){
+ .kix-footer-payment-methods{gap:12px!important;padding:18px 8px!important}
+ .kix-footer-payment-item{flex-basis:calc(33.333% - 12px)!important;min-width:76px!important;max-width:90px!important}
+ .kix-footer-payment-item .kix-payment-brand,
+ .kix-footer-payment-item img.kix-payment-brand,
+ .kix-footer-payment-item .kix-payment-brand.asia,
+ .kix-footer-payment-item .kix-payment-brand.super,
+ .kix-footer-payment-item .kix-payment-brand.dizly,
+ .kix-footer-payment-item .kix-payment-brand.usdt,
+ .kix-footer-payment-item .kix-payment-brand.ton,
+ .kix-footer-payment-item .kix-payment-brand-fallback{
+  flex-basis:68px!important;width:68px!important;height:68px!important;
+  min-width:68px!important;min-height:68px!important;max-width:68px!important;max-height:68px!important;
+ }
+}
