@@ -18,14 +18,14 @@ for page in site.rglob("*.html"):
     if "kix-7le-redesign.css" not in html and "</head>" in html:
         html = html.replace("</head>", css_tag + "\n</head>", 1)
     elif "kix-7le-redesign.css?v=1" in html:
-        html = html.replace("kix-7le-redesign.css?v=1", "kix-7le-redesign.css?v=5")
+        html = html.replace("kix-7le-redesign.css?v=1", "kix-7le-redesign.css?v=6")
     if page.name == "index.html":
         identity_tag = '<link rel="stylesheet" href="kix-identity-system.css?v=1">'
         if "kix-identity-system.css" not in html and "</head>" in html:
-            html = html.replace("</head>", identity_tag + "\\n</head>", 1)
+            html = html.replace("</head>", identity_tag + "\n</head>", 1)
         elif "kix-identity-system.css" in html:
             import re
-            html = re.sub(r'<link\\b[^>]*href=["\\'][^"\\']*kix-identity-system\\.css[^"\\']*["\\'][^>]*>', identity_tag, html, count=1, flags=re.I)
+            html = re.sub(r'<link\b[^>]*href=["\'][^"\']*kix-identity-system\.css[^"\']*["\'][^>]*>', identity_tag, html, count=1, flags=re.I)
     if page.name == "index.html" and "kix-7le-redesign.js" not in html and "</body>" in html:
         html = html.replace("</body>", js_tag + "\n</body>", 1)
     elif page.name == "index.html" and "kix-7le-redesign.js?v=1" in html:
