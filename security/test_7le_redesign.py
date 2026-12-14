@@ -28,14 +28,18 @@ with tempfile.TemporaryDirectory() as tmp:
 
     index = (site / "index.html").read_text(encoding="utf-8")
     owner = (nested / "owner.html").read_text(encoding="utf-8")
-    assert index.count("kix-7le-redesign.css?v=3") == 1
+    assert index.count("kix-7le-redesign.css?v=5") == 1
     assert index.count("kix-7le-redesign.js?v=3") == 1
-    assert "../kix-7le-redesign.css?v=3" in owner
+    assert "../kix-7le-redesign.css?v=5" in owner
     assert "kix-7le-redesign.js" not in owner
 
     subprocess.run([sys.executable, str(PATCH), str(site)], check=True)
     index = (site / "index.html").read_text(encoding="utf-8")
-    assert index.count("kix-7le-redesign.css?v=3") == 1
+    assert index.count("kix-7le-redesign.css?v=5") == 1
     assert index.count("kix-7le-redesign.js?v=3") == 1
+
+redesign_css = (ROOT / "kix-7le-redesign.css").read_text(encoding="utf-8")
+assert ".kix-footer-payment-item .kix-payment-brand-fallback" in redesign_css
+assert "object-fit:contain!important" in redesign_css
 
 print("KIX redesign patch tests passed.")
