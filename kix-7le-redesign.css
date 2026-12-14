@@ -145,3 +145,34 @@ body{background:#080b12!important;color:#f5f7fb}
 @media(max-width:360px){
   .kix-footer-payment-item{flex-basis:100%!important;max-width:100%!important}
 }
+
+
+/* FINAL CASCADE OVERRIDE: KIX brand palette, loaded after all legacy styles. */
+:root{
+ --kix-accent:#E3262E;--kix-accent-2:#F47721;
+ --kix-surface:#171717;--kix-stroke:rgba(255,255,255,.12);
+ --kix-cyan:#E3262E;--kix-blue:#E3262E;--kix-violet:#F47721;
+ --kix-mint:#FFC928;--kix-orange:#F47721;
+}
+html,body{background:#080808!important;color:#fff!important}
+body::before{background:radial-gradient(ellipse at 85% 0,rgba(227,38,46,.16),transparent 35%),radial-gradient(ellipse at 8% 40%,rgba(244,119,33,.08),transparent 35%),linear-gradient(#111,#080808 65%)!important}
+.site-header,.header,.navbar,.site-header .header-inner,.announcement,.topbar{background:#090909!important;border-color:rgba(227,38,46,.28)!important}
+.brand b,.brand em,.main-nav a:hover,.nav-links a:hover,.section-title em,.hero h1 em,.eyebrow,.kix-7le-title span{color:#FFC928!important}
+.hero,.hero-section,.main-banner,.banner,.marketplace-board,.kix-7le-hero{background:radial-gradient(ellipse at 85% 20%,rgba(227,38,46,.18),transparent 43%),linear-gradient(125deg,#241919,#111 60%,#1a0c0c)!important;border:1px solid rgba(227,38,46,.34)!important}
+.category-card,.category-item,.category-box,.product-card,.product,.feature-card,.coupon-card,.kix-detail-card,.steps article,.kix-public-panel,.kix-trust-panel,.contact-section{background:linear-gradient(155deg,#1c1c1c,#101010)!important;border-color:rgba(255,255,255,.11)!important}
+.category-card:hover,.category-item:hover,.product-card:hover,.product:hover,.feature-card:hover{border-color:rgba(227,38,46,.6)!important}
+.product-image{background:linear-gradient(145deg,#242020,#111)!important}
+.product-card .price,.product-card .product-price,.product-info .price,.kix-detail-price,.total-line strong,.kix-stat strong{color:#FFC928!important}
+.btn.primary,.btn-primary,.button-primary,button.primary,[type=submit],.hero .btn-primary,.kix-7le-cta{background:linear-gradient(110deg,#E3262E,#F47721)!important;color:#fff!important;border-color:rgba(255,255,255,.12)!important;box-shadow:0 9px 25px rgba(227,38,46,.22)!important}
+.add-cart,.cart-button,.kix-clear-filters{background:rgba(227,38,46,.13)!important;border:1px solid rgba(227,38,46,.5)!important;color:#fff!important}
+.add-cart:hover,.cart-button:hover,.kix-clear-filters:hover{background:#E3262E!important;color:#fff!important}
+.btn.secondary,.button-secondary,.btn-outline,.button-outline,.kix-7le-cta.secondary{background:rgba(255,201,40,.08)!important;border:1px solid rgba(255,201,40,.4)!important;color:#FFC928!important}
+input,select,textarea{background:#101010!important;color:#fff!important;border-color:rgba(255,255,255,.18)!important}
+input:focus,select:focus,textarea:focus{border-color:#E3262E!important;box-shadow:0 0 0 3px rgba(227,38,46,.14)!important}
+.trust-strip b,.steps i,.pulse,.product-badge{background:rgba(244,119,33,.16)!important;color:#F47721!important}
+.kix-7le-trust span:before{color:#FFC928!important}
+footer,.footer{background:#050505!important;border-top:1px solid rgba(227,38,46,.25)!important}
+footer a:hover,.footer a:hover{color:#FFC928!important}
+.kix-footer-payment-methods,.kix-footer-payment-item{background:#111!important;border-color:rgba(255,255,255,.12)!important;color:#fff!important}
+:focus-visible{outline:2px solid #FFC928!important;outline-offset:3px}
+::selection{background:rgba(227,38,46,.4)!important;color:#fff!important}
