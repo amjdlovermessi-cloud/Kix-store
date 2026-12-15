@@ -35,10 +35,19 @@ for page in root.rglob("*.html"):
  page.write_text(page_text,encoding="utf-8")
 cssfile=root/"kix-brand-refresh.css"
 css=cssfile.read_text(encoding="utf-8")
-# The owner dashboard must never be advertised in the public storefront header.
-# Access remains available through the protected owner.html route.
+# Show the dashboard shortcut only after Supabase confirms the signed-in account
+# is the store owner. CSS overrides the legacy mobile display:none rule.
 css += """
-/* Public storefront: keep the owner dashboard entry hidden on every viewport. */
-html body .head-actions .owner-link{display:none!important}
+/* Owner shortcut is controlled by the verified owner session. */
+html body .head-actions .owner-link{display:inline-flex!important;align-items:center}
 """
 cssfile.write_text(css,encoding="utf-8")
+index=root/"index.html"
+if index.is_file():
+ html=index.read_text(encoding="utf-8")
+ gate="""<script id="kix-owner-shortcut-gate">
+(()=>{const link=document.querySelector('.head-actions .owner-link');if(!link)return;link.hidden=true;const run=async()=>{try{const client=window.supabase?.createClient?.(window.KIX_CONFIG?.supabaseUrl,window.KIX_CONFIG?.supabaseAnonKey);if(!client)return;const {data:{user}}=await client.auth.getUser();if(!user)return;const {data:profile}=await client.from('profiles').select('role').eq('id',user.id).maybeSingle();if(profile?.role==='owner')link.hidden=false;}catch(_){link.hidden=true;}};run();window.addEventListener('focus',run);})();
+</script>"""
+ if "kix-owner-shortcut-gate" not in html:
+  html=html.replace("</body>",gate+"\n</body>")
+ index.write_text(html,encoding="utf-8")
