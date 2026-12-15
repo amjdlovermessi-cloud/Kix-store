@@ -39,6 +39,6 @@ css=cssfile.read_text(encoding="utf-8")
 # Access remains available through the protected owner.html route.
 css += """
 /* Public storefront: keep the owner dashboard entry hidden on every viewport. */
-.owner-link{display:none!important}
+html body .head-actions .owner-link{display:none!important}
 """
 cssfile.write_text(css,encoding="utf-8")
