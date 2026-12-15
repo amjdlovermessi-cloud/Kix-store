@@ -23,7 +23,8 @@ with tempfile.TemporaryDirectory(prefix="kix-staff-test-") as tmp:
     assert "applyStaffUI" in admin
     assert "kix-admin-staff.js" in owner
     assert (site/"kix-admin-staff.js").is_file()
-    assert ".head-actions .owner-link{display:inline-flex!important" in css
+    assert ".head-actions .owner-link{display:none!important}" in css
+    assert "display:inline-flex!important" not in css
     subprocess.run(["node","--check",str(site/"admin.js")],check=True,capture_output=True,text=True)
     subprocess.run(["node","--check",str(site/"kix-admin-staff.js")],check=True,capture_output=True,text=True)
 print("Staff permissions and mobile owner link regression test passed.")
