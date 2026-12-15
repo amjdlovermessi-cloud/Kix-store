@@ -31,11 +31,14 @@ if "kix-admin-staff.js" not in html:
 owner.write_text(html,encoding="utf-8")
 for page in root.rglob("*.html"):
  page_text=page.read_text(encoding="utf-8")
- page.write_text(page_text.replace("kix-brand-refresh.css?v=20261127-2","kix-brand-refresh.css?v=20261127-3"),encoding="utf-8")
+ page_text=re.sub(r"kix-brand-refresh\\.css\\?v=[^\"']+", "kix-brand-refresh.css?v=20261215-1", page_text)
+ page.write_text(page_text,encoding="utf-8")
 cssfile=root/"kix-brand-refresh.css"
 css=cssfile.read_text(encoding="utf-8")
-css+="""
-/* Keep the owner entry point reachable from compact storefront headers. */
-@media(max-width:650px){.head-actions .owner-link{display:inline-flex!important;align-items:center;white-space:nowrap;padding:6px 8px!important;font-size:10px!important;border-radius:9px}.head-actions{gap:6px!important}}
+# The owner dashboard must never be advertised in the public storefront header.
+# Access remains available through the protected owner.html route.
+css += """
+/* Public storefront: keep the owner dashboard entry hidden on every viewport. */
+.head-actions .owner-link{display:none!important}
 """
 cssfile.write_text(css,encoding="utf-8")
