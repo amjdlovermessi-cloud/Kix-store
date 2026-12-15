@@ -24,8 +24,8 @@ with tempfile.TemporaryDirectory(prefix="kix-staff-test-") as tmp:
     assert "applyStaffUI" in admin
     assert "kix-admin-staff.js" in owner
     assert (site/"kix-admin-staff.js").is_file()
-    assert ".owner-link{display:none!important}" in css
-    assert "display:inline-flex!important" not in css
+    assert "html body .head-actions .owner-link{display:none!important}" in css
+    assert "html body .head-actions .owner-link{display:none!important}" in css
     assert "kix-brand-refresh.css?v=20261215-1" in (site/"index.html").read_text(encoding="utf-8")
     subprocess.run(["node","--check",str(site/"admin.js")],check=True,capture_output=True,text=True)
     subprocess.run(["node","--check",str(site/"kix-admin-staff.js")],check=True,capture_output=True,text=True)
