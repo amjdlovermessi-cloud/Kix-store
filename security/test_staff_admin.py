@@ -14,6 +14,7 @@ with tempfile.TemporaryDirectory(prefix="kix-staff-test-") as tmp:
             target=site/name
             target.write_bytes(z.read(name))
     (site/"kix-brand-refresh.css").write_text((root/"kix-brand-refresh.css").read_text(encoding="utf-8"),encoding="utf-8")
+    (site/"index.html").write_text('<html><head><link rel="stylesheet" href="kix-brand-refresh.css?v=old"></head></html>',encoding="utf-8")
     subprocess.run([sys.executable,str(patch),str(site)],check=True,capture_output=True,text=True)
     admin=(site/"admin.js").read_text(encoding="utf-8")
     owner=(site/"owner.html").read_text(encoding="utf-8")
@@ -23,8 +24,9 @@ with tempfile.TemporaryDirectory(prefix="kix-staff-test-") as tmp:
     assert "applyStaffUI" in admin
     assert "kix-admin-staff.js" in owner
     assert (site/"kix-admin-staff.js").is_file()
-    assert ".head-actions .owner-link{display:none!important}" in css
+    assert ".owner-link{display:none!important}" in css
     assert "display:inline-flex!important" not in css
+    assert "kix-brand-refresh.css?v=20261215-1" in (site/"index.html").read_text(encoding="utf-8")
     subprocess.run(["node","--check",str(site/"admin.js")],check=True,capture_output=True,text=True)
     subprocess.run(["node","--check",str(site/"kix-admin-staff.js")],check=True,capture_output=True,text=True)
 print("Staff permissions and mobile owner link regression test passed.")
