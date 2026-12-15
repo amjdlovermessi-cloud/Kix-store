@@ -27,6 +27,8 @@ jobs:
         run: python security/test_marketplace_refinement.py
       - name: Test storefront experience upgrade
         run: python security/test_storefront_experience.py
+      - name: Test category deletion synchronization
+        run: python security/test_category_sync.py
       - name: Test owner content features
         run: python security/test_owner_content.py
       - name: Test bulk order status actions
@@ -66,6 +68,7 @@ jobs:
           python security/patch_new_features.py site
           python security/patch_jrk_supplier.py site
           python security/patch_performance_accessibility.py site
+          python security/patch_category_sync.py site
           python security/patch_brand_refresh.py site
           python security/patch_customer_suite.py site
           python security/patch_commerce_experience.py site
