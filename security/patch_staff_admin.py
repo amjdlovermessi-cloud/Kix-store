@@ -40,6 +40,7 @@ css=cssfile.read_text(encoding="utf-8")
 css += """
 /* Owner shortcut is controlled by the verified owner session. */
 html body .head-actions .owner-link{display:inline-flex!important;align-items:center}
+html body .head-actions .owner-link[hidden]{display:none!important}
 """
 cssfile.write_text(css,encoding="utf-8")
 index=root/"index.html"
