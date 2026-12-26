@@ -39,7 +39,7 @@ css=cssfile.read_text(encoding="utf-8")
 # is the store owner. CSS overrides the legacy mobile display:none rule.
 css += """
 /* Owner shortcut is controlled by the verified owner session. */
-html body .head-actions .owner-link{display:inline-flex!important;align-items:center}
+html body .head-actions .owner-link{display:inline-flex!important;align-items:center;visibility:visible!important;opacity:1!important}
 html body .head-actions .owner-link[hidden]{display:none!important}
 """
 cssfile.write_text(css,encoding="utf-8")
