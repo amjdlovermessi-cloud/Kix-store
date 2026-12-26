@@ -1,5 +1,6 @@
 from pathlib import Path
 import sys
+import re
 
 site = Path(sys.argv[1]).resolve()
 root = Path(__file__).resolve().parent.parent
@@ -43,8 +44,22 @@ if '</footer>' in html and 'kix-footer-payment-methods' not in html:
     footer = """<div class="kix-footer-payment-methods" aria-label="طرق الدفع المتاحة"><span class="kix-footer-payment-title">طرق الدفع</span><span class="kix-footer-payment-item"><img class="kix-payment-brand asia" src="https://www.asiacell.com/assets/ac-logo.svg" alt="Asiacell" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="kix-payment-brand-fallback" hidden>ASIACELL</span><b>آسياسيل</b></span><span class="kix-footer-payment-item"><img class="kix-payment-brand super" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9f/74/3c/9f743c5f-8bb4-f7f7-3f98-3c5b39135be5/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/512x512bb.webp" alt="SuperQi"><b>سوبر كي</b></span><span class="kix-footer-payment-item"><img class="kix-payment-brand dizly" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5e/47/e6/5e47e63c-58ca-244a-102c-1fbe1007e811/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.webp" alt="Dizly"><b>Dizly</b></span><span class="kix-footer-payment-item"><img class="kix-payment-brand usdt" src="https://cdn.simpleicons.org/tether/26A17B" alt="USDT"><b>USDT</b></span><span class="kix-footer-payment-item"><img class="kix-payment-brand ton" src="https://cdn.simpleicons.org/ton/0098EA" alt="TON"><b>TON</b></span></div>"""
     html = html.replace('</footer>', footer + '</footer>', 1)
 if 'kix-payment-experience.js' not in html:
-    html = html.replace('<script src="store.js" defer></script>', '<script src="store.js" defer></script><link rel="stylesheet" href="kix-payment-experience.css?v=20261128-2"><script src="kix-payment-experience.js?v=20261128-2" defer></script>', 1)
-html = html.replace('kix-payment-experience.js?v=20261128-1','kix-payment-experience.js?v=20261128-2').replace('kix-payment-experience.css?v=20261128-1','kix-payment-experience.css?v=20261128-2')
+    html = html.replace('<script src="store.js" defer></script>', '<script src="store.js" defer></script><link rel="stylesheet" href="kix-payment-experience.css?v=20261226-1"><script src="kix-payment-experience.js?v=20261226-1" defer></script>', 1)
+html = re.sub(r'kix-payment-experience\.js\?v=[^"\']+', 'kix-payment-experience.js?v=20261226-1', html)
+html = re.sub(r'kix-payment-experience\.css\?v=[^"\']+', 'kix-payment-experience.css?v=20261226-1', html)
+# Normalize the Asiacell footer item to exactly one original white-background logo.
+footer_item = re.compile(r'<span class="kix-footer-payment-item">.*?</span>', re.S)
+items = list(footer_item.finditer(html))
+seen_asia = False
+for match in reversed(items):
+    block = match.group(0)
+    if re.search(r'asiacell|asia|آسياسيل|اسياسيل', block, re.I):
+        if seen_asia:
+            html = html[:match.start()] + html[match.end():]
+        else:
+            canonical = '<span class="kix-footer-payment-item"><img class="kix-payment-brand asia" src="https://www.asiacell.com/assets/ac-logo.svg" alt="Asiacell"><b>آسياسيل</b></span>'
+            html = html[:match.start()] + canonical + html[match.end():]
+            seen_asia = True
 index.write_text(html, encoding='utf-8')
 js_path = site / 'store.js'
 js = js_path.read_text(encoding='utf-8')
