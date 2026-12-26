@@ -47,7 +47,7 @@ index=root/"index.html"
 if index.is_file():
  html=index.read_text(encoding="utf-8")
  gate="""<script id="kix-owner-shortcut-gate">
-(()=>{const link=document.querySelector('.head-actions .owner-link');if(!link)return;link.hidden=true;const run=async()=>{try{const client=window.supabase?.createClient?.(window.KIX_CONFIG?.supabaseUrl,window.KIX_CONFIG?.supabaseAnonKey);if(!client)return;const {data:{user}}=await client.auth.getUser();if(!user)return;const {data:profile}=await client.from('profiles').select('role').eq('id',user.id).maybeSingle();if(profile?.role==='owner')link.hidden=false;}catch(_){link.hidden=true;}};run();window.addEventListener('focus',run);})();
+(()=>{const link=document.querySelector('.head-actions .owner-link');if(!link)return;link.hidden=true;const run=async(retry=0)=>{try{if(!window.supabase?.createClient||!window.KIX_CONFIG?.supabaseUrl){if(retry<80){setTimeout(()=>run(retry+1),100);return;}return;}const client=window.supabase.createClient(window.KIX_CONFIG.supabaseUrl,window.KIX_CONFIG.supabaseAnonKey);const {data:{user}}=await client.auth.getUser();if(!user)return;const {data:profile}=await client.from('profiles').select('role').eq('id',user.id).maybeSingle();if(profile?.role==='owner')link.hidden=false;}catch(_){link.hidden=true;}};run();window.addEventListener('focus',run);})();
 </script>"""
  if "kix-owner-shortcut-gate" not in html:
   html=html.replace("</body>",gate+"\n</body>")
