@@ -48,18 +48,13 @@ if 'kix-payment-experience.js' not in html:
 html = re.sub(r'kix-payment-experience\.js\?v=[^"\']+', 'kix-payment-experience.js?v=20261226-1', html)
 html = re.sub(r'kix-payment-experience\.css\?v=[^"\']+', 'kix-payment-experience.css?v=20261226-1', html)
 # Normalize the Asiacell footer item to exactly one original white-background logo.
-footer_item = re.compile(r'<span class="kix-footer-payment-item">.*?</span>', re.S)
-seen_asia = False
-def normalize_asia(match):
-    global seen_asia
-    block = match.group(0)
-    if not re.search(r'asiacell|asia|آسياسيل|اسياسيل', block, re.I):
-        return block
-    if seen_asia:
-        return ''
-    seen_asia = True
-    return '<span class="kix-footer-payment-item"><img class="kix-payment-brand asia" src="https://www.asiacell.com/assets/ac-logo.svg" alt="Asiacell"><b>آسياسيل</b></span>'
-html = footer_item.sub(normalize_asia, html)
+# Replace the entire footer payment strip. Previous regex edits could leave orphan tags.
+footer = """<div class="kix-footer-payment-methods" aria-label="طرق الدفع المتاحة"><span class="kix-footer-payment-title">طرق الدفع</span><span class="kix-footer-payment-item"><img class="kix-payment-brand asia" src="https://www.asiacell.com/assets/ac-logo.svg" alt="Asiacell" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="kix-payment-brand-fallback" hidden>ASIACELL</span><b>آسياسيل</b></span><span class="kix-footer-payment-item"><img class="kix-payment-brand super" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9f/74/3c/9f743c5f-8bb4-f7f7-3f98-3c5b39135be5/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/512x512bb.webp" alt="SuperQi"><b>سوبر كي</b></span><span class="kix-footer-payment-item"><img class="kix-payment-brand dizly" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5e/47/e6/5e47e63c-58ca-244a-102c-1fbe1007e811/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.webp" alt="Dizly"><b>Dizly</b></span><span class="kix-footer-payment-item"><img class="kix-payment-brand usdt" src="https://cdn.simpleicons.org/tether/26A17B" alt="USDT"><b>USDT</b></span><span class="kix-footer-payment-item"><img class="kix-payment-brand ton" src="https://cdn.simpleicons.org/ton/0098EA" alt="TON"><b>TON</b></span></div>"""
+footer_re = re.compile(r'<div class="kix-footer-payment-methods"[^>]*>.*?</div>', re.S)
+if footer_re.search(html):
+    html = footer_re.sub(footer, html, count=1)
+elif '</footer>' in html:
+    html = html.replace('</footer>', footer + '</footer>', 1)
 index.write_text(html, encoding='utf-8')
 js_path = site / 'store.js'
 js = js_path.read_text(encoding='utf-8')
