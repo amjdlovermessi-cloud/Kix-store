@@ -29,6 +29,8 @@ with tempfile.TemporaryDirectory(prefix="kix-staff-test-") as tmp:
     index=(site/"index.html").read_text(encoding="utf-8")
     assert "kix-owner-shortcut-gate" in index
     assert "profile?.role==='owner'" in index
+    assert "retry<80" in index
+    assert "setTimeout(()=>run(retry+1),100)" in index
     assert "kix-brand-refresh.css?v=20261215-1" in (site/"index.html").read_text(encoding="utf-8")
     subprocess.run(["node","--check",str(site/"admin.js")],check=True,capture_output=True,text=True)
     subprocess.run(["node","--check",str(site/"kix-admin-staff.js")],check=True,capture_output=True,text=True)
