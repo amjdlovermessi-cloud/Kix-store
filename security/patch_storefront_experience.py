@@ -26,7 +26,7 @@ index.write_text(html,encoding='utf-8')
 # backslash-n sequences: they are invalid CSS tokens, not line breaks.
 css_path = site / 'kix-nexus-store.css'
 css = css_path.read_text(encoding='utf-8')
-css = re.sub(r"\\n/\* Native mobile scrolling:.*$", "", css, flags=re.S)
+css = re.sub(r"(?:\\n|\n)/\* Native mobile scrolling:.*$", "", css, flags=re.S)
 css = css.rstrip() + """
 
 /* Native mobile scrolling: let the browser handle the first vertical gesture. */
