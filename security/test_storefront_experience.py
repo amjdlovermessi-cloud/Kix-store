@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory(prefix='kix-experience-') as tmp:
  subprocess.run(cmd,check=True,capture_output=True,text=True)
  home=(site/'index.html').read_text(encoding='utf-8');admin=(site/'admin'/'index.html').read_text(encoding='utf-8')
  assert 'kix-nexus-store.css?v=20261226-2' in home and 'kix-storefront-tools.js?v=20261226-2' in home
- assert 'touch-action:pan-y pinch-zoom !important' in (site/'kix-nexus-store.css').read_text(encoding='utf-8')
+ assert 'touch-action: pan-y pinch-zoom !important' in (site/'kix-nexus-store.css').read_text(encoding='utf-8')
  assert 'overflow-y: auto !important' in (site/'kix-nexus-store.css').read_text(encoding='utf-8')
  assert '\\\\n/* Native mobile scrolling:' not in (site/'kix-nexus-store.css').read_text(encoding='utf-8')
  assert 'href="../kix-nexus-store.css?v=20261226-2"' in admin
