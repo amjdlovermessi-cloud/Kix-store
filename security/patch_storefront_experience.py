@@ -22,4 +22,9 @@ script='<script src="kix-storefront-tools.js?v=20261226-1" defer></script>'
 if 'kix-storefront-tools.js' not in html:
  html=re.sub(r'</head\s*>',script+'\n</head>',html,count=1,flags=re.I)
 index.write_text(html,encoding='utf-8')
+# Restore native touch scrolling on mobile. Avoid touch-action restrictions on the root scroller.
+css_path=site/'kix-nexus-store.css'
+css=css_path.read_text(encoding='utf-8')
+css += "\\n/* Native mobile scrolling: leave vertical gestures to the browser. */\\nhtml,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;touch-action:auto!important;overscroll-behavior:auto!important}body{position:static!important;-webkit-overflow-scrolling:touch!important}\\n"
+css_path.write_text(css,encoding='utf-8')
 print('KIX experience upgrade installed across storefront and admin HTML pages.')
