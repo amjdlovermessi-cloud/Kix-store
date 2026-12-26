@@ -9,7 +9,7 @@
 .kix-footer-payment-methods{display:flex!important;align-items:center!important;justify-content:center!important;gap:16px!important;flex-wrap:wrap!important;padding:24px 12px!important}
 .kix-footer-payment-item{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-width:88px!important;padding:0!important;border:0!important;background:transparent!important}
 .kix-footer-payment-item .kix-payment-brand{display:block!important;width:84px!important;height:84px!important;min-width:84px!important;max-width:84px!important;object-fit:contain!important;object-position:center!important;border-radius:17px!important;padding:8px!important;box-sizing:border-box!important;background:#fff!important}
-.kix-footer-payment-item .kix-payment-brand.asia{width:84px!important;height:84px!important;min-width:84px!important;max-width:84px!important;padding:9px!important;background:#fff!important}
+.kix-footer-payment-item .kix-payment-brand.asia{width:84px!important;height:84px!important;min-width:84px!important;max-width:84px!important;padding:9px!important;background:#fff!important;object-fit:contain!important}
 .kix-footer-payment-item .kix-payment-brand.super,.kix-footer-payment-item .kix-payment-brand.dizly{width:84px!important;height:84px!important;min-width:84px!important;max-width:84px!important;padding:0!important;object-fit:cover!important;background:#fff!important}
 .kix-footer-payment-item .kix-payment-brand.usdt,.kix-footer-payment-item .kix-payment-brand.ton{width:84px!important;height:84px!important;min-width:84px!important;max-width:84px!important;padding:12px!important;background:#fff!important}
 .kix-footer-payment-item b{font-size:12px!important;color:#e2e8f0!important}
