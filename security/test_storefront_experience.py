@@ -17,6 +17,8 @@ with tempfile.TemporaryDirectory(prefix='kix-experience-') as tmp:
  assert '\\\\n/* Native mobile scrolling:' not in (site/'kix-nexus-store.css').read_text(encoding='utf-8')
  assert 'href="../kix-nexus-store.css?v=20261226-2"' in admin
  assert (site/'kix-nexus-store.css').is_file() and (site/'kix-storefront-tools.js').is_file()
+ css_once=(site/'kix-nexus-store.css').read_text(encoding='utf-8')
  subprocess.run(cmd,check=True,capture_output=True,text=True)
  assert (site/'index.html').read_text(encoding='utf-8')==home
+ assert (site/'kix-nexus-store.css').read_text(encoding='utf-8')==css_once
 print('KIX storefront experience regression test passed.')
