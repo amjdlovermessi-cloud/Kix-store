@@ -49,17 +49,17 @@ html = re.sub(r'kix-payment-experience\.js\?v=[^"\']+', 'kix-payment-experience.
 html = re.sub(r'kix-payment-experience\.css\?v=[^"\']+', 'kix-payment-experience.css?v=20261226-1', html)
 # Normalize the Asiacell footer item to exactly one original white-background logo.
 footer_item = re.compile(r'<span class="kix-footer-payment-item">.*?</span>', re.S)
-items = list(footer_item.finditer(html))
 seen_asia = False
-for match in reversed(items):
+def normalize_asia(match):
+    global seen_asia
     block = match.group(0)
-    if re.search(r'asiacell|asia|آسياسيل|اسياسيل', block, re.I):
-        if seen_asia:
-            html = html[:match.start()] + html[match.end():]
-        else:
-            canonical = '<span class="kix-footer-payment-item"><img class="kix-payment-brand asia" src="https://www.asiacell.com/assets/ac-logo.svg" alt="Asiacell"><b>آسياسيل</b></span>'
-            html = html[:match.start()] + canonical + html[match.end():]
-            seen_asia = True
+    if not re.search(r'asiacell|asia|آسياسيل|اسياسيل', block, re.I):
+        return block
+    if seen_asia:
+        return ''
+    seen_asia = True
+    return '<span class="kix-footer-payment-item"><img class="kix-payment-brand asia" src="https://www.asiacell.com/assets/ac-logo.svg" alt="Asiacell"><b>آسياسيل</b></span>'
+html = footer_item.sub(normalize_asia, html)
 index.write_text(html, encoding='utf-8')
 js_path = site / 'store.js'
 js = js_path.read_text(encoding='utf-8')
