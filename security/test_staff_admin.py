@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory(prefix="kix-staff-test-") as tmp:
     assert "applyStaffUI" in admin
     assert "kix-admin-staff.js" in owner
     assert (site/"kix-admin-staff.js").is_file()
-    assert "html body .head-actions .owner-link{display:inline-flex!important;align-items:center}" in css
+    assert "html body .head-actions .owner-link{display:inline-flex!important;align-items:center;visibility:visible!important;opacity:1!important}" in css
     assert "html body .head-actions .owner-link[hidden]{display:none!important}" in css
     index=(site/"index.html").read_text(encoding="utf-8")
     assert "kix-owner-shortcut-gate" in index
