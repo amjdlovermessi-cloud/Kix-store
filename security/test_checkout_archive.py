@@ -22,5 +22,8 @@ with tempfile.TemporaryDirectory(prefix="kix-checkout-test-") as tmp:
     assert "e.currentTarget.reset()" not in store, "Stale currentTarget reset remains"
     assert "fallbackProducts" not in store, "Static fallback catalog must not be shipped"
     assert "kixCatalogError" in store, "Catalog failure must show retry state"
+    admin = (site / "admin.js").read_text(encoding="utf-8")
+    assert "select('id',{count:'exact',head:true})" in admin, "Category delete guard was not injected into the real admin source"
+    assert "لا يمكن حذف قسم يحتوي على منتجات" in admin
     assert "receipt_data:f.get('receipt_data')" in store, "Receipt payload was not added"
 print("Extracted checkout archive patch checks passed.")
