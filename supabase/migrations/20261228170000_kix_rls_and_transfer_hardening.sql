@@ -57,6 +57,35 @@ create policy "public read active products" on public.products for select to ano
 create policy "authenticated read products" on public.products for select to authenticated
   using (active = true or (select public.has_staff_permission('manage_products')) or (select public.has_staff_permission('edit_prices')));
 
+-- Consolidate customer and staff SELECT permissions into one policy per table.
+drop policy if exists "customers read own orders" on public.orders;
+drop policy if exists "staff read orders" on public.orders;
+create policy "authenticated read permitted orders" on public.orders for select to authenticated
+  using (customer_id = (select auth.uid()) or (select public.has_staff_permission('manage_orders')));
+
+drop policy if exists "customers read own order items" on public.order_items;
+drop policy if exists "staff read order items" on public.order_items;
+create policy "authenticated read permitted order items" on public.order_items for select to authenticated
+  using (exists (
+    select 1 from public.orders o
+    where o.id = order_items.order_id
+      and (o.customer_id = (select auth.uid()) or (select public.has_staff_permission('manage_orders')))
+  ));
+
+-- has_staff_permission() already returns true for the owner, so the separate owner policy is redundant.
+drop policy if exists "owners read payment transactions" on public.payment_transactions;
+
+-- Keep public settings readable, but split owner writes from SELECT to avoid overlapping policies.
+drop policy if exists "owner manage payment settings" on public.site_settings;
+drop policy if exists "public read payment settings" on public.site_settings;
+create policy "public read payment settings" on public.site_settings for select to anon, authenticated using (true);
+create policy "owner insert payment settings" on public.site_settings for insert to authenticated
+  with check ((select public.is_owner()));
+create policy "owner update payment settings" on public.site_settings for update to authenticated
+  using ((select public.is_owner())) with check ((select public.is_owner()));
+create policy "owner delete payment settings" on public.site_settings for delete to authenticated
+  using ((select public.is_owner()));
+
 drop policy if exists "public read approved store reviews" on public.store_reviews;
 create policy "public read approved store reviews" on public.store_reviews for select to anon using (approved = true);
 create policy "authenticated read store reviews" on public.store_reviews for select to authenticated
