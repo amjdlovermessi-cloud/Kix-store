@@ -78,15 +78,15 @@ body {
 '''
 css.write_text(source, encoding='utf-8')
 
-payment_css = site / 'kix-payment-experience.css'
-if not payment_css.is_file():
-    raise SystemExit('KIX mobile/owner patch: kix-payment-experience.css missing')
-p = payment_css.read_text(encoding='utf-8')
-p = re.sub(r'/\* KIX Asiacell white logo v2 \*/[\s\S]*$', '', p).rstrip()
+identity_css = site / 'kix-identity-system.css'
+if not identity_css.is_file():
+    raise SystemExit('KIX mobile/owner patch: kix-identity-system.css missing')
+p = identity_css.read_text(encoding='utf-8')
+p = re.sub(r'/\* KIX Asiacell white logo v3 \*/[\s\S]*$', '', p).rstrip()
 p += '''
 
-/* KIX Asiacell white logo v2 */
-.kix-footer-payment-item .kix-payment-brand.asia {
+/* KIX Asiacell white logo v3: override later-loaded footer tile styles. */
+.kix-footer-payment-item img.kix-payment-brand.asia {
   background: transparent !important;
   padding: 9px !important;
   filter: brightness(0) invert(1) !important;
@@ -94,5 +94,5 @@ p += '''
   border: 0 !important;
 }
 '''
-payment_css.write_text(p, encoding='utf-8')
+identity_css.write_text(p, encoding='utf-8')
 print('KIX mobile scrolling, owner shortcut, and Asiacell logo patch installed.')
