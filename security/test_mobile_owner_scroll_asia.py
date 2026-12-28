@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory(prefix='kix-mobile-owner-test-') as tmp:
     assert 'height: auto !important;' in scroll
     assert 'overflow-x: clip !important;' in scroll and 'overflow-y: visible !important;' in scroll
     assert 'overflow-x: hidden !important;' not in scroll
-    assert 'filter: brightness(0) invert(1) !important;' in logo and 'background: #ed1c2e !important;' in logo
+    assert 'filter: brightness(0) invert(1) !important;' in logo and 'background: transparent !important;' in logo
     subprocess.run([sys.executable, str(root / 'patch_mobile_owner_scroll_asia.py'), str(site)], check=True)
     assert html == (site / 'index.html').read_text(encoding='utf-8')
 print('KIX mobile/owner/Asiacell regression tests passed.')
