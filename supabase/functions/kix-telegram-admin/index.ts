@@ -1,10 +1,23 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-const ADMIN_SECRET = "d3OnIjwi9ycygygkLdRmbKCUlOPKaAaKZEDp7V6HJO9eEzyct1bVMMc7p3uMZBxI";
+const ADMIN_SECRET_ENV = "KIX_ADMIN_SECRET";
+
+function constantTimeEqual(left: string, right: string): boolean {
+  if (left.length !== right.length) return false;
+  let mismatch = 0;
+  for (let i = 0; i < left.length; i++) mismatch |= left.charCodeAt(i) ^ right.charCodeAt(i);
+  return mismatch === 0;
+}
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
-  if (req.headers.get("x-kix-admin-secret") !== ADMIN_SECRET) return json({ error: "Unauthorized" }, 401);
+  const configuredAdminSecret = Deno.env.get(ADMIN_SECRET_ENV);
+  if (!configuredAdminSecret || configuredAdminSecret.length < 32) {
+    console.error("KIX admin secret is missing or too short in Supabase secrets.");
+    return json({ error: "Service temporarily unavailable" }, 503);
+  }
+  const suppliedAdminSecret = req.headers.get("x-kix-admin-secret") || "";
+  if (!constantTimeEqual(suppliedAdminSecret, configuredAdminSecret)) return json({ error: "Unauthorized" }, 401);
   try {
     const body = await req.json();
     const action = String(body.action || "");
