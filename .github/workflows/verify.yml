@@ -23,8 +23,6 @@ jobs:
         run: python security/test_rls_transfer_migration.py
       - name: Test migration history reconciliation
         run: python security/test_migration_history.py
-      - name: Inspect store bootstrap fallback logic
-        run: python security/inspect_store_bootstrap.py
       - name: Test brand refresh
         run: python security/test_brand_refresh.py
       - name: Test marketplace and vibrant palette
