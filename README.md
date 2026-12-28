@@ -52,3 +52,8 @@ The commerce experience patch is applied after the customer suite during GitHub 
 ## Official domain
 
 The intended canonical storefront domain is https://kix-store.iq/. GitHub Pages deployment writes `kix-store.iq` to the published `CNAME` file. Domain registration and DNS activation must be completed with an accredited Iraqi `.iq` registrar before the custom domain becomes reachable.
+
+
+## KIX Telegram admin secret
+
+The Edge Function `kix-telegram-admin` reads its private access secret only from the Supabase Edge Function environment variable `KIX_ADMIN_SECRET`. Set a newly generated random value of at least 32 characters with Supabase CLI or the Supabase Dashboard before deploying this function. Configure the sending service to use the exact same new value in its server-side environment and send it in the `x-kix-admin-secret` header. Never place this value in browser code, Git, logs, or chat. The old source-embedded value must be treated as compromised and must not be reused. Until both sides are configured with the new value, the admin function intentionally returns HTTP 503 when the secret is missing.
