@@ -88,7 +88,7 @@ style = '''<style id="kix-asia-logo-final">
   border: 0 !important;
 }
 </style>'''
-html = re.sub(r'<style id="kix-asia-logo-final">[\s\S]*?</style>', '', html, flags=re.I)
+html = re.sub(r'\n?<style id="kix-asia-logo-final">[\s\S]*?</style>\n?', '', html, flags=re.I)
 if '</head>' not in html:
     raise SystemExit('KIX mobile/owner patch: head closing tag not found')
 html = html.replace('</head>', style + '\n</head>', 1)
