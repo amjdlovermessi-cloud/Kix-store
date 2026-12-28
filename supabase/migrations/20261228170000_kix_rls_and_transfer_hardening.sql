@@ -25,6 +25,15 @@ $$;
 revoke all on function public.transfer_store_ownership(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.transfer_store_ownership(uuid, uuid) to service_role;
 
+-- The storefront and create-order function already support this local transfer method.
+-- Align database constraints so the order is not rejected after customer checkout.
+alter table public.orders drop constraint if exists orders_payment_method_check;
+alter table public.orders add constraint orders_payment_method_check
+  check (payment_method = any (array['asiacell'::text,'asiacell_card'::text,'superqi'::text,'dizly'::text,'swiftpay'::text]));
+alter table public.payment_transactions drop constraint if exists payment_transactions_method_check;
+alter table public.payment_transactions add constraint payment_transactions_method_check
+  check (method = any (array['asiacell'::text,'asiacell_card'::text,'superqi'::text,'dizly'::text,'swiftpay'::text]));
+
 -- Public SELECT policies must not call is_staff(), whose anon EXECUTE privilege is revoked.
 drop policy if exists "public read active categories" on public.categories;
 drop policy if exists "staff manage categories" on public.categories;
