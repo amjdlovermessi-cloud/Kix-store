@@ -20,6 +20,7 @@ with tempfile.TemporaryDirectory(prefix="kix-currency-settings-") as tmp:
     subprocess.run([sys.executable, str(patch), str(site)], check=True, capture_output=True, text=True)
     owner = (site / "owner.html").read_text(encoding="utf-8")
     assert 'name="usd_iqd_rate"' in owner
+    assert 'value="1552"' in owner
     assert owner.count('name="usd_iqd_rate"') == 1
     subprocess.run([sys.executable, str(patch), str(site)], check=True, capture_output=True, text=True)
     owner = (site / "owner.html").read_text(encoding="utf-8")
