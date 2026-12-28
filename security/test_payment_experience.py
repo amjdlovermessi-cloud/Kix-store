@@ -6,4 +6,8 @@ source = (root / "kix-payment-experience.js").read_text(encoding="utf-8")
 assert "const groups=$$('.kix-footer-payment-item');" in source, "Asiacell duplicate scan must use querySelectorAll"
 assert "const groups=$('.kix-footer-payment-item');" not in source, "Single-element query cannot be iterated with forEach"
 assert "groups.forEach(item=>" in source, "Duplicate cleanup loop is missing"
+patcher = (root / "security/patch_payment_experience.py").read_text(encoding="utf-8")
+assert 'old_reset = "e.currentTarget.reset()"' in patcher
+assert 'new_reset = "e.target.reset()"' in patcher
+assert 'js = js.replace(old_reset, new_reset, 1)' in patcher
 print("Payment experience regression checks passed.")
