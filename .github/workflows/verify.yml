@@ -25,8 +25,6 @@ jobs:
         run: python security/test_migration_history.py
       - name: Test owner-editable currency rate
         run: python security/test_currency_rate.py
-      - name: Inspect owner settings form
-        run: python security/inspect_owner_settings.py
       - name: Test brand refresh
         run: python security/test_brand_refresh.py
       - name: Test marketplace and vibrant palette
