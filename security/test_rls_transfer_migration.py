@@ -7,6 +7,12 @@ assert "asiacell_card" in sql
 assert "payment_transactions_method_check" in sql
 assert "on delete restrict" in sql
 assert "products_category_id_fkey" in sql
+assert 'authenticated read permitted orders' in sql
+assert 'authenticated read permitted order items' in sql
+assert 'drop policy if exists "owners read payment transactions"' in sql
+assert 'owner insert payment settings' in sql
+assert 'owner update payment settings' in sql
+assert 'owner delete payment settings' in sql
 assert "revoke all on function public.transfer_store_ownership(uuid, uuid) from public, anon, authenticated" in sql
 assert "grant execute on function public.transfer_store_ownership(uuid, uuid) to service_role" in sql
 for policy, condition in (
