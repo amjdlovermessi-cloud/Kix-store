@@ -5,7 +5,7 @@ root = Path(__file__).resolve().parent
 with tempfile.TemporaryDirectory(prefix='kix-mobile-owner-test-') as tmp:
     site = Path(tmp) / 'site'
     site.mkdir()
-    (site / 'index.html').write_text('''<html><body><div class="head-actions"><a class="owner-link" href="owner.html">لوحة المالك</a></div><script id="kix-owner-shortcut-gate">old gate</script></body></html>''', encoding='utf-8')
+    (site / 'index.html').write_text('''<html><head></head><body><div class="head-actions"><a class="owner-link" href="owner.html">لوحة المالك</a></div><script id="kix-owner-shortcut-gate">old gate</script></body></html>''', encoding='utf-8')
     (site / 'kix-nexus-store.css').write_text('html{overflow-y:auto} body{overflow-x:hidden;overflow-y:visible}', encoding='utf-8')
     (site / 'kix-payment-experience.css').write_text('.kix-payment-brand.asia{background:#ed1c2e}', encoding='utf-8')
     subprocess.run([sys.executable, str(root / 'patch_mobile_owner_scroll_asia.py'), str(site)], check=True)
