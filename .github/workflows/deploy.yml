@@ -33,6 +33,8 @@ jobs:
         run: python security/test_marketplace_refinement.py
       - name: Test storefront experience upgrade
         run: python security/test_storefront_experience.py
+      - name: Test mobile scroll, owner shortcut, and Asiacell logo
+        run: python security/test_mobile_owner_scroll_asia.py
       - name: Test category deletion synchronization
         run: python security/test_category_sync.py
       - name: Test owner content features
@@ -93,6 +95,7 @@ jobs:
           python security/patch_seo.py site
           python security/patch_marketplace_refinement.py site
           python security/patch_storefront_experience.py site
+          python security/patch_mobile_owner_scroll_asia.py site
           python security/patch_owner_content.py site
           python security/patch_7le_redesign.py site
           printf 'kixstore.fluxcast.dev\n' > site/CNAME
