@@ -1,5 +1,4 @@
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,12 +15,8 @@ subprocess.run(["node", "--check", str(root / "kix-currency.js")], check=True, c
 
 with tempfile.TemporaryDirectory(prefix="kix-currency-settings-") as tmp:
     site = Path(tmp)
-    for name in ("kix-public-features.js", "kix-public-features.css", "kix-admin-reviews.js", "kix-currency.js", "kix-currency.css"):
-        shutil.copy2(root / name, site / name)
-    shutil.copy2(root / "security/patch_public_features.py", site / "patch_public_features.py")
-    (site / "index.html").write_text("<html><head></head><body></body></html>", encoding="utf-8")
     (site / "owner.html").write_text('<html><body><form id="settingsForm" class="settings-form"><button>حفظ الإعدادات</button></form></body></html>', encoding="utf-8")
-    patch = site / "patch_public_features.py"
+    patch = root / "security/patch_owner_currency_rate.py"
     subprocess.run([sys.executable, str(patch), str(site)], check=True, capture_output=True, text=True)
     owner = (site / "owner.html").read_text(encoding="utf-8")
     assert 'name="usd_iqd_rate"' in owner
