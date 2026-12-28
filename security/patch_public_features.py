@@ -250,3 +250,23 @@ if 'id="kixTelegramLink"' not in html:
     html = html.replace('</body>', telegram+'\\n</body>', 1)
     index.write_text(html, encoding='utf-8')
 print('Telegram footer link installed:', 'id="kixTelegramLink"' in (site/'index.html').read_text(encoding='utf-8'))
+
+
+// Add the owner-editable USD/IQD display rate to the existing generic settings form.
+// admin.js already loads every site_settings key into a matching input and saves all
+// form entries, so this field uses the existing owner-only settings flow.
+const ownerPage = site / "owner.html";
+if (ownerPage.is_file()) {
+    owner_html = ownerPage.read_text(encoding="utf-8")
+    rate_field = '<label>سعر الدولار مقابل الدينار العراقي<input name="usd_iqd_rate" type="number" min="500" max="10000" step="1" inputmode="numeric" required><small>السعر المستخدم لتحويل عرض الأسعار فقط.</small></label>'
+    if 'name="usd_iqd_rate"' not in owner_html:
+        owner_html, count = re.subn(
+            r'(<form\\b[^>]*\\bid=["\\']settingsForm["\\'][^>]*>)',
+            lambda match: match.group(1) + rate_field,
+            owner_html,
+            count=1,
+            flags=re.I
+        )
+        if count != 1:
+            raise SystemExit("KIX currency patch: owner settings form was not found")
+        ownerPage.write_text(owner_html, encoding="utf-8")
