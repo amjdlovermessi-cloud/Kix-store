@@ -34,6 +34,11 @@ alter table public.payment_transactions drop constraint if exists payment_transa
 alter table public.payment_transactions add constraint payment_transactions_method_check
   check (method = any (array['asiacell'::text,'asiacell_card'::text,'superqi'::text,'dizly'::text,'swiftpay'::text]));
 
+-- Category deletion must not silently detach products from their category.
+alter table public.products drop constraint if exists products_category_id_fkey;
+alter table public.products add constraint products_category_id_fkey
+  foreign key (category_id) references public.categories(id) on delete restrict;
+
 -- Public SELECT policies must not call is_staff(), whose anon EXECUTE privilege is revoked.
 drop policy if exists "public read active categories" on public.categories;
 drop policy if exists "staff manage categories" on public.categories;
