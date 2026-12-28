@@ -3,8 +3,8 @@
   if (window.__KIX_CURRENCY_READY__) return;
   window.__KIX_CURRENCY_READY__ = true;
 
-  // Official public-facing rate: 1 USD = 1,520 IQD.
-  const IQD_PER_USD = 1552;
+  // Owner-configurable display rate. The built-in value is used until settings load.
+  let IQD_PER_USD = 1552;
   const STORAGE_KEY = 'kix-display-currency';
   let currency = localStorage.getItem(STORAGE_KEY) === 'USD' ? 'USD' : 'IQD';
   const originals = new WeakMap();
@@ -93,6 +93,22 @@
     if (note) note.textContent = 'سعر التحويل المعتمد: 1 دولار = ' + IQD_PER_USD.toLocaleString('en-US') + ' دينار عراقي.';
   }
 
+  async function loadExchangeRate() {
+    const cfg = window.KIX_CONFIG || {};
+    if (!window.supabase || !cfg.supabaseUrl || !cfg.supabaseAnonKey) return;
+    try {
+      const client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+      const { data, error } = await client.from('site_settings')
+        .select('value').eq('key', 'usd_iqd_rate').maybeSingle();
+      if (error) throw error;
+      const rate = Number(data?.value);
+      if (Number.isInteger(rate) && rate >= 500 && rate <= 10000) IQD_PER_USD = rate;
+    } catch (error) {
+      console.warn('KIX exchange rate setting unavailable; using the built-in rate.', error);
+    }
+    renderAll();
+  }
+
   function mountControl() {
     if (document.querySelector('.kix-currency-control')) return;
     const button = document.createElement('button');
@@ -117,6 +133,7 @@
   function start() {
     mountControl();
     renderAll();
+    loadExchangeRate();
     const handleMutations = records => {
       if (updating) return;
       for (const record of records) {

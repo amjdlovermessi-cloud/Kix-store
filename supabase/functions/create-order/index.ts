@@ -245,16 +245,23 @@ Deno.serve(async (req) => {
       const notificationBody = JSON.stringify({ order_id: order.id });
       const notificationTimestamp = Date.now().toString();
       const notificationSignature = await hmacSha256Hex(serviceRoleKey, `${notificationTimestamp}.${notificationBody}`);
-      const notifyResponse = await fetch('https://ai-assistant-telegram-4i2z.vercel.app/api/kix-order-notification', {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          'x-kix-timestamp': notificationTimestamp,
-          'x-kix-signature': `sha256=${notificationSignature}`
-        },
-        body: notificationBody
-      });
-      if (!notifyResponse.ok) console.error('Telegram order notification returned', notifyResponse.status);
+      const notifyController = new AbortController();
+      const notifyTimeout = setTimeout(() => notifyController.abort(), 4000);
+      try {
+        const notifyResponse = await fetch('https://ai-assistant-telegram-4i2z.vercel.app/api/kix-order-notification', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'x-kix-timestamp': notificationTimestamp,
+            'x-kix-signature': `sha256=${notificationSignature}`
+          },
+          body: notificationBody,
+          signal: notifyController.signal
+        });
+        if (!notifyResponse.ok) console.error('Telegram order notification returned', notifyResponse.status);
+      } finally {
+        clearTimeout(notifyTimeout);
+      }
     } catch (notifyError) {
       console.error('Telegram order notification failed:', notifyError);
     }

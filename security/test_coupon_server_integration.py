@@ -5,7 +5,7 @@ order = (root / "supabase/functions/create-order/index.ts").read_text(encoding="
 visit = (root / "supabase/functions/track-store-visit/index.ts").read_text(encoding="utf-8")
 notify = (root / "supabase/functions/kix-telegram-admin/index.ts").read_text(encoding="utf-8")
 migration = (root / "supabase/migrations/20261201165618_security_context_hardening_20261201.sql").read_text(encoding="utf-8")
-staff = (root / "supabase/migrations/20261127_store_staff_permissions.sql").read_text(encoding="utf-8")
+staff = (root / "supabase/migrations/20261127172801_store_staff_permissions.sql").read_text(encoding="utf-8")
 
 assert "reserve_coupon" in order and "release_coupon" in order
 assert "coupon_code: couponCode || null" in order
@@ -19,6 +19,10 @@ assert "hmacSha256Hex(serviceRoleKey" in order
 assert "'x-kix-timestamp': notificationTimestamp" in order
 assert "'x-kix-signature': `sha256=${notificationSignature}`" in order
 assert "verify_order_notification_signature" in notify
+assert "const notifyController = new AbortController()" in order
+assert "setTimeout(() => notifyController.abort(), 4000)" in order
+assert "signal: notifyController.signal" in order
+assert "clearTimeout(notifyTimeout)" in order
 assert "crypto.subtle.sign('HMAC'" in notify
 assert "security invoker" in migration.lower()
 assert "session_user in ('postgres', 'supabase_admin')" in migration

@@ -58,6 +58,14 @@ elif '</footer>' in html:
 index.write_text(html, encoding='utf-8')
 js_path = site / 'store.js'
 js = js_path.read_text(encoding='utf-8')
+# Event.currentTarget is cleared after the event handler returns; using it
+# after an await throws. Event.target remains the submitted form.
+old_reset = "e.currentTarget.reset()"
+new_reset = "e.target.reset()"
+if old_reset in js:
+    js = js.replace(old_reset, new_reset, 1)
+elif new_reset not in js:
+    raise SystemExit("KIX payment patch: checkout form reset target not found")
 old = "payment_method:f.get('payment_method'),website:f.get('website'),items"
 new = "customer_contact:f.get('customer_contact'),payment_method:f.get('payment_method'),website:f.get('website'),receipt_mime:f.get('receipt_mime'),receipt_data:f.get('receipt_data'),items"
 if new not in js:

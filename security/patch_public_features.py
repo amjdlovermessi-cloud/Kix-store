@@ -250,3 +250,5 @@ if 'id="kixTelegramLink"' not in html:
     html = html.replace('</body>', telegram+'\\n</body>', 1)
     index.write_text(html, encoding='utf-8')
 print('Telegram footer link installed:', 'id="kixTelegramLink"' in (site/'index.html').read_text(encoding='utf-8'))
+
+
