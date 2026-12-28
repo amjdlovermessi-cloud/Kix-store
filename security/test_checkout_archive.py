@@ -14,6 +14,7 @@ with tempfile.TemporaryDirectory(prefix="kix-checkout-test-") as tmp:
     with zipfile.ZipFile(archive) as bundle:
         bundle.extractall(site)
     subprocess.run([sys.executable, str(root / "security/patch_checkout.py"), str(site)], check=True)
+    subprocess.run([sys.executable, str(root / "security/patch_payment_experience.py"), str(site)], check=True)
     store = (site / "store.js").read_text(encoding="utf-8")
     assert "e.target.reset()" in store, "Checkout reset must use the persistent event target"
     assert "e.currentTarget.reset()" not in store, "Stale currentTarget reset remains"
