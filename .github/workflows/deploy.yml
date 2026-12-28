@@ -73,6 +73,7 @@ jobs:
           cp assets/iptv/*.svg site/assets/iptv/
           python security/patch_checkout.py site
           python security/patch_public_features.py site
+          python security/patch_owner_currency_rate.py site
           python security/patch_coupons.py site
           python security/patch_order_details.py site
           python security/patch_new_features.py site
