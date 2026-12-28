@@ -19,6 +19,10 @@ assert "hmacSha256Hex(serviceRoleKey" in order
 assert "'x-kix-timestamp': notificationTimestamp" in order
 assert "'x-kix-signature': `sha256=${notificationSignature}`" in order
 assert "verify_order_notification_signature" in notify
+assert "const notifyController = new AbortController()" in order
+assert "setTimeout(() => notifyController.abort(), 4000)" in order
+assert "signal: notifyController.signal" in order
+assert "clearTimeout(notifyTimeout)" in order
 assert "crypto.subtle.sign('HMAC'" in notify
 assert "security invoker" in migration.lower()
 assert "session_user in ('postgres', 'supabase_admin')" in migration
