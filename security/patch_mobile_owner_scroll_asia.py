@@ -78,14 +78,8 @@ body {
 '''
 css.write_text(source, encoding='utf-8')
 
-identity_css = site / 'kix-identity-system.css'
-if not identity_css.is_file():
-    raise SystemExit('KIX mobile/owner patch: kix-identity-system.css missing')
-p = identity_css.read_text(encoding='utf-8')
-p = re.sub(r'/\* KIX Asiacell white logo v3 \*/[\s\S]*$', '', p).rstrip()
-p += '''
-
-/* KIX Asiacell white logo v3: override later-loaded footer tile styles. */
+style = '''<style id="kix-asia-logo-final">
+/* KIX Asiacell white logo: final override after all linked stylesheets. */
 .kix-footer-payment-item img.kix-payment-brand.asia {
   background: transparent !important;
   padding: 9px !important;
@@ -93,6 +87,10 @@ p += '''
   object-fit: contain !important;
   border: 0 !important;
 }
-'''
-identity_css.write_text(p, encoding='utf-8')
+</style>'''
+html = re.sub(r'<style id="kix-asia-logo-final">[\s\S]*?</style>', '', html, flags=re.I)
+if '</head>' not in html:
+    raise SystemExit('KIX mobile/owner patch: head closing tag not found')
+html = html.replace('</head>', style + '\n</head>', 1)
+index.write_text(html, encoding='utf-8')
 print('KIX mobile scrolling, owner shortcut, and Asiacell logo patch installed.')
