@@ -5,6 +5,7 @@ import tempfile
 import zipfile
 
 root = Path(__file__).resolve().parent.parent
+assert "patch_payment_experience.py" in Path(__file__).read_text(encoding="utf-8")
 archive = root / "Kix-Store-Ready-to-Upload.zip"
 if not archive.is_file():
     raise SystemExit("Store source archive is missing")
