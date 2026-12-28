@@ -40,7 +40,7 @@ script = r'''<script id="kix-owner-shortcut-gate">
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){attempts=0;check();}});
 })();
 </script>'''
-new_script = re.sub(r'<script\s+id=["\']kix-owner-shortcut-gate["\']>[\s\S]*?</script>', script, html, count=1, flags=re.I)
+new_script = re.sub(r'<script\s+id=["\']kix-owner-shortcut-gate["\']>[\s\S]*?</script>', lambda _: script, html, count=1, flags=re.I)
 if new_script == html:
     if '</body>' not in html:
         raise SystemExit('KIX mobile/owner patch: body closing tag not found')
@@ -49,8 +49,6 @@ else:
     html = new_script
 index.write_text(html, encoding='utf-8')
 
-# A single document scroll root avoids Android treating the body as a second
-# nested vertical scroller. clip does not create a scroll container.
 css = site / 'kix-nexus-store.css'
 if not css.is_file():
     raise SystemExit('KIX mobile/owner patch: kix-nexus-store.css missing')
@@ -80,7 +78,6 @@ body {
 '''
 css.write_text(source, encoding='utf-8')
 
-# Render the official Asiacell mark in white on its brand-red tile.
 payment_css = site / 'kix-payment-experience.css'
 if not payment_css.is_file():
     raise SystemExit('KIX mobile/owner patch: kix-payment-experience.css missing')
