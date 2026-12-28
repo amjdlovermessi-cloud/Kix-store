@@ -47,6 +47,14 @@ function paymentUI(){
   let op=[...select.options].find(o=>o.value==='asiacell_card');
   if(!op){op=document.createElement('option');op.value='asiacell_card';op.textContent='تحويل بطاقة ماستر كارد آسياسيل';select.appendChild(op)}
   op.textContent='تحويل بطاقة ماستر كارد آسياسيل';
+  const paymentGrid=form.querySelector('.kix-payment-options');
+  if(paymentGrid&&!paymentGrid.querySelector('[data-payment-select="asiacell_card"]')){
+   const card=document.createElement('button');
+   card.type='button';card.className='kix-payment-option';card.dataset.paymentSelect='asiacell_card';
+   card.innerHTML='<span class="kix-payment-logo card">MC</span><span><strong>بطاقة آسياسيل ماستر</strong><small>تحويل عبر بطاقة ماستر كارد</small></span><i>✓</i>';
+   card.addEventListener('click',()=>{select.value='asiacell_card';select.dispatchEvent(new Event('change',{bubbles:true}));});
+   paymentGrid.appendChild(card);
+  }
  }else if(!option){
   const group=radios[0]?.closest('fieldset,[role="radiogroup"],.payment-methods,.payment-options')||radios[0]?.parentElement||form;
   const label=document.createElement('label');label.className='kix-card-payment-option';
