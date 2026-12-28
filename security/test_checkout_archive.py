@@ -15,6 +15,7 @@ with tempfile.TemporaryDirectory(prefix="kix-checkout-test-") as tmp:
         bundle.extractall(site)
     import re
     original_store = (site / "store.js").read_text(encoding="utf-8")
+    print("DEBUG_SOURCE_ARCHIVE_LOADED")
     for match in re.finditer("payment_method", original_store):
         snippet = original_store[max(0, match.start()-180):match.start()+260]
         snippet = re.sub(r"\\d{8,}", "[NUMBER]", snippet)
