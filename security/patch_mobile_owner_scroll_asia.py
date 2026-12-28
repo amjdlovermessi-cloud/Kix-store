@@ -40,13 +40,13 @@ script = r'''<script id="kix-owner-shortcut-gate">
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){attempts=0;check();}});
 })();
 </script>'''
-new_script = re.sub(r'<script\s+id=["\']kix-owner-shortcut-gate["\']>[\s\S]*?</script>', lambda _: script, html, count=1, flags=re.I)
-if new_script == html:
+gate_pattern = r'<script\\s+id=["\\']kix-owner-shortcut-gate["\\']>[\\s\\S]*?</script>'
+if re.search(gate_pattern, html, flags=re.I):
+    html = re.sub(gate_pattern, lambda _: script, html, count=1, flags=re.I)
+else:
     if '</body>' not in html:
         raise SystemExit('KIX mobile/owner patch: body closing tag not found')
-    html = html.replace('</body>', script + '\n</body>', 1)
-else:
-    html = new_script
+    html = html.replace('</body>', script + '\\n</body>', 1)
 index.write_text(html, encoding='utf-8')
 
 css = site / 'kix-nexus-store.css'
