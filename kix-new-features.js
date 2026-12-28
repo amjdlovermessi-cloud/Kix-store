@@ -72,6 +72,21 @@ function paymentUI(){
   form.dataset.kixReceiptInit='1';
  }
  toggle();
+ const syncAsiacellCardInstructions=()=>{
+  if(method()!=='asiacell_card')return;
+  const target=form.querySelector('#paymentInstructions');
+  if(!target)return;
+  const message='حوّل المبلغ إلى رقم بطاقة آسياسيل ماستر كارد المعروض أدناه، ثم أرفق صورة قسيمة التحويل.';
+  if(target.textContent.trim()!==message)target.textContent=message;
+ };
+ const instructionTarget=form.querySelector('#paymentInstructions');
+ if(instructionTarget&&form.dataset.kixCardInstructions!=='1'){
+  const observer=new MutationObserver(syncAsiacellCardInstructions);
+  observer.observe(instructionTarget,{childList:true,subtree:true,characterData:true});
+  form.addEventListener('change',event=>{if(event.target===select||event.target?.name==='payment_method')queueMicrotask(syncAsiacellCardInstructions)});
+  form.dataset.kixCardInstructions='1';
+ }
+ syncAsiacellCardInstructions();
  const copy=panel.querySelector('#kixCopyCard');
  if(copy&&!copy.dataset.bound){copy.dataset.bound='1';copy.onclick=async()=>{try{await navigator.clipboard.writeText('2427128562');copy.textContent='تم النسخ ✓'}catch(_){prompt('رقم البطاقة','2427128562')}}}
  const input=panel.querySelector('#kixReceiptFile');
