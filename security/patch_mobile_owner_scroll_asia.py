@@ -87,7 +87,7 @@ p += '''
 
 /* KIX Asiacell white logo v2 */
 .kix-footer-payment-item .kix-payment-brand.asia {
-  background: #ed1c2e !important;
+  background: transparent !important;
   padding: 9px !important;
   filter: brightness(0) invert(1) !important;
   object-fit: contain !important;
