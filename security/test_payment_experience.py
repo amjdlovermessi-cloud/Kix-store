@@ -13,4 +13,5 @@ assert 'js = js.replace(old_reset, new_reset, 1)' in patcher
 featureBundle = (root / "kix-new-features.js").read_text(encoding="utf-8")
 assert "syncAsiacellCardInstructions" in featureBundle
 assert "حوّل المبلغ إلى رقم بطاقة آسياسيل ماستر كارد المعروض أدناه" in featureBundle
+assert (root / "security/test_checkout_archive.py").is_file(), "Checkout archive regression test is missing"
 print("Payment experience regression checks passed.")
