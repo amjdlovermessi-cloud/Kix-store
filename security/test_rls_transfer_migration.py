@@ -5,6 +5,8 @@ assert "public.is_service_context()" in sql
 assert "request.jwt.claim.role" not in sql
 assert "asiacell_card" in sql
 assert "payment_transactions_method_check" in sql
+assert "on delete restrict" in sql
+assert "products_category_id_fkey" in sql
 assert "revoke all on function public.transfer_store_ownership(uuid, uuid) from public, anon, authenticated" in sql
 assert "grant execute on function public.transfer_store_ownership(uuid, uuid) to service_role" in sql
 for policy, condition in (
