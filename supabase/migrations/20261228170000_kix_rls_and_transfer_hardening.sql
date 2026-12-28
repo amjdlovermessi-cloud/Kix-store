@@ -86,6 +86,8 @@ create policy "owner update payment settings" on public.site_settings for update
 create policy "owner delete payment settings" on public.site_settings for delete to authenticated
   using ((select public.is_owner()));
 
+insert into public.site_settings(key, value) values ('usd_iqd_rate', '1552') on conflict (key) do nothing;
+
 drop policy if exists "public read approved store reviews" on public.store_reviews;
 create policy "public read approved store reviews" on public.store_reviews for select to anon using (approved = true);
 create policy "authenticated read store reviews" on public.store_reviews for select to authenticated
