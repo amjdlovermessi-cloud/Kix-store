@@ -10,4 +10,7 @@ patcher = (root / "security/patch_payment_experience.py").read_text(encoding="ut
 assert 'old_reset = "e.currentTarget.reset()"' in patcher
 assert 'new_reset = "e.target.reset()"' in patcher
 assert 'js = js.replace(old_reset, new_reset, 1)' in patcher
+featureBundle = (root / "kix-new-features.js").read_text(encoding="utf-8")
+assert "syncAsiacellCardInstructions" in featureBundle
+assert "حوّل المبلغ إلى رقم بطاقة آسياسيل ماستر كارد المعروض أدناه" in featureBundle
 print("Payment experience regression checks passed.")
