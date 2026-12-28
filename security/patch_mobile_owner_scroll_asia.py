@@ -40,7 +40,7 @@ script = r'''<script id="kix-owner-shortcut-gate">
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){attempts=0;check();}});
 })();
 </script>'''
-gate_pattern = r'<script\\s+id=["\\']kix-owner-shortcut-gate["\\']>[\\s\\S]*?</script>'
+gate_pattern = r'<script[^>]*kix-owner-shortcut-gate[^>]*>[\\s\\S]*?</script>'
 if re.search(gate_pattern, html, flags=re.I):
     html = re.sub(gate_pattern, lambda _: script, html, count=1, flags=re.I)
 else:
