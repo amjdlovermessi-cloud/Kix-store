@@ -105,7 +105,7 @@ jobs:
           html = page.read_text(encoding="utf-8")
           tag = '<link rel="stylesheet" href="kix-mntad-clone.css?v=1">'
           if tag not in html:
-              html = html.replace("</head>", tag + "\\n</head>", 1)
+              html = html.replace("</head>", tag + "</head>", 1)
               page.write_text(html, encoding="utf-8")
           assert tag in page.read_text(encoding="utf-8")
           PY
