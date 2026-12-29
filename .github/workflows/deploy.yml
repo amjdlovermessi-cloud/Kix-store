@@ -98,6 +98,17 @@ jobs:
           python security/patch_mobile_owner_scroll_asia.py site
           python security/patch_owner_content.py site
           python security/patch_7le_redesign.py site
+          cp kix-mntad-clone.css site/kix-mntad-clone.css
+          python - <<'PY'
+          from pathlib import Path
+          page = Path("site/index.html")
+          html = page.read_text(encoding="utf-8")
+          tag = '<link rel="stylesheet" href="kix-mntad-clone.css?v=1">'
+          if tag not in html:
+              html = html.replace("</head>", tag + "\\n</head>", 1)
+              page.write_text(html, encoding="utf-8")
+          assert tag in page.read_text(encoding="utf-8")
+          PY
           printf 'kixstore.fluxcast.dev\n' > site/CNAME
           python - <<'PY'
           from pathlib import Path
