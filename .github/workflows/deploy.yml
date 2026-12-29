@@ -103,7 +103,7 @@ jobs:
           from pathlib import Path
           page = Path("site/index.html")
           html = page.read_text(encoding="utf-8")
-          tag = '<link rel="stylesheet" href="kix-mntad-clone.css?v=1">'
+          tag = '<link rel="stylesheet" href="kix-mntad-clone.css?v=2">'
           if tag not in html:
               html = html.replace("</head>", tag + "</head>", 1)
               page.write_text(html, encoding="utf-8")
