@@ -12,8 +12,9 @@ with tempfile.TemporaryDirectory(prefix='kix-mobile-owner-test-') as tmp:
     html = (site / 'index.html').read_text(encoding='utf-8')
     scroll = (site / 'kix-nexus-store.css').read_text(encoding='utf-8')
 
-    assert 'link.hidden=false' in html and 'removeAttribute(\'aria-hidden\')' in html
-    assert 'height: auto !important;' in scroll\n    assert '.head-actions .owner-link' in scroll and 'display: inline-flex !important;' in scroll
+    assert 'link.hidden=false' in html and "removeAttribute('aria-hidden')" in html
+    assert 'height: auto !important;' in scroll
+    assert '.head-actions .owner-link' in scroll and 'display: inline-flex !important;' in scroll
     assert 'overflow-x: clip !important;' in scroll and 'overflow-y: visible !important;' in scroll
     assert 'overflow-x: hidden !important;' not in scroll
     assert 'filter: brightness(0) invert(1) !important;' in html and 'background: transparent !important;' in html
