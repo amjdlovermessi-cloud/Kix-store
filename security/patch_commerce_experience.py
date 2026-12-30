@@ -75,7 +75,7 @@ pages = {
 "title": "تواصل معنا",
 "desc": "قنوات التواصل مع دعم KIX Store.",
 "body": """<p>إذا عندك سؤال قبل الشراء أو تحتاج متابعة طلب، جهّز رقم الطلب إن وجد، ثم تواصل عبر إحدى القنوات التالية.</p>
-<div class="kix-policy-links"><a href="https://wa.me/9647751689317" target="_blank" rel="noopener">الدعم عبر واتساب</a><a href="https://t.me/kixstore1" target="_blank" rel="noopener">الدعم عبر تلغرام</a></div>
+<div class="kix-policy-links"><a href="https://wa.me/9647751669317" target="_blank" rel="noopener">الدعم عبر واتساب</a><a href="https://t.me/kixstore1" target="_blank" rel="noopener">الدعم عبر تلغرام</a></div>
 <h2>حتى نخدمك أسرع</h2><ul><li>أرسل رقم الطلب.</li><li>اشرح المشكلة باختصار.</li><li>أرفق إثبات الدفع أو صورة الخطأ عند الحاجة.</li><li>لا ترسل كلمات المرور أو رموز التحقق أو بيانات البطاقة السرية.</li></ul>"""
 }
 }
