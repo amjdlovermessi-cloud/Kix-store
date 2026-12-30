@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const cfg=window.KIX_CONFIG||{};
-const EMAIL_RE=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 let client=null;
 const $=(root,selectors)=>root.querySelector(selectors);
 function style(){
