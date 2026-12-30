@@ -12,7 +12,7 @@
         <div><strong>خدمة عملاء KIX</strong><small>اختَر قناة التواصل المناسبة</small></div>
         <button class="kix-support-close" type="button" aria-label="إغلاق">×</button>
       </div>
-      <a class="kix-support-channel kix-support-whatsapp" href="https://wa.me/9647751689317" target="_blank" rel="noopener noreferrer">
+      <a class="kix-support-channel kix-support-whatsapp" href="https://wa.me/9647751669317" target="_blank" rel="noopener noreferrer">
         <span class="kix-support-channel-icon" aria-hidden="true">W</span>
         <span><strong>واتساب</strong><small>للاستفسارات ومتابعة الطلب</small></span>
         <span class="kix-support-arrow" aria-hidden="true">↗</span>
