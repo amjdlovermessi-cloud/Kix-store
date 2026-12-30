@@ -9,36 +9,7 @@ if not index.is_file():
 
 html = index.read_text(encoding='utf-8')
 script = r'''<script id="kix-owner-shortcut-gate">
-(()=>{
-  const link=document.querySelector('.head-actions .owner-link');
-  if(!link)return;
-  let client=null,attempts=0,busy=false;
-  const setOwner=value=>{link.hidden=!value;link.setAttribute('aria-hidden',String(!value));};
-  setOwner(false);
-  const retry=()=>{if(attempts++<30)setTimeout(check,500);};
-  async function check(){
-    if(busy)return;
-    if(!window.supabase?.createClient||!window.KIX_CONFIG?.supabaseUrl||!window.KIX_CONFIG?.supabaseAnonKey){retry();return;}
-    busy=true;
-    try{
-      client ||= window.supabase.createClient(window.KIX_CONFIG.supabaseUrl,window.KIX_CONFIG.supabaseAnonKey);
-      const {data:{session},error:sessionError}=await client.auth.getSession();
-      if(sessionError||!session?.user){setOwner(false);retry();return;}
-      const {data:profile,error}=await client.from('profiles').select('role').eq('id',session.user.id).maybeSingle();
-      if(error){setOwner(false);retry();return;}
-      setOwner(profile?.role==='owner');
-      attempts=0;
-    }catch(_){setOwner(false);retry();}
-    finally{busy=false;}
-  }
-  check();
-  const authClient=()=>{if(!client&&window.supabase?.createClient&&window.KIX_CONFIG?.supabaseUrl)client=window.supabase.createClient(window.KIX_CONFIG.supabaseUrl,window.KIX_CONFIG.supabaseAnonKey);return client;};
-  const bind=()=>{const c=authClient();if(!c||link.dataset.authBound)return;if(c.auth.onAuthStateChange){c.auth.onAuthStateChange((_event,session)=>{if(!session)setOwner(false);else setTimeout(check,0);});link.dataset.authBound='1';}};
-  const bindTimer=setInterval(()=>{bind();if(link.dataset.authBound)clearInterval(bindTimer);},250);
-  window.addEventListener('focus',()=>{attempts=0;check();});
-  window.addEventListener('pageshow',()=>{attempts=0;check();});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){attempts=0;check();}});
-})();
+(()=>{const link=document.querySelector('.head-actions .owner-link');if(!link)return;link.hidden=false;link.removeAttribute('aria-hidden');})();
 </script>'''
 gate_pattern = r'<script[^>]*kix-owner-shortcut-gate[^>]*>[\s\S]*?</script>'
 if re.search(gate_pattern, html, flags=re.I):
@@ -76,6 +47,17 @@ body {
   -webkit-overflow-scrolling: touch !important;
 }
 '''
+source += """
+
+/* Owner dashboard shortcut: visible entry point; owner.html still enforces authentication and role. */
+.head-actions .owner-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.head-actions .owner-link[hidden] { display: none !important; }
+"""
 css.write_text(source, encoding='utf-8')
 
 style = '''<style id="kix-asia-logo-final">
