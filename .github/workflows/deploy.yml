@@ -45,6 +45,8 @@ jobs:
         run: python security/test_staff_admin.py
       - name: Test owner transfer injection
         run: python security/test_owner_transfer.py
+      - name: Test owner password recovery
+        run: python security/test_password_recovery.py
       - name: Test floating customer support widget
         run: python security/test_customer_support.py
       - name: Test product sorting regression
@@ -89,6 +91,7 @@ jobs:
           python security/patch_gallery_upload.py site
           python security/patch_staff_admin.py site
           python security/patch_owner_transfer.py site
+          python security/patch_password_recovery.py site
           python security/patch_info_pages.py site
           python security/patch_payment_experience.py site
           cp kix-product-detail.js site/kix-product-detail.js
@@ -166,6 +169,8 @@ jobs:
           node --check site/kix-payment-experience.js
           node --check site/kix-product-order-counts.js
           node --check site/kix-owner-transfer.js
+          node --check site/kix-password-recovery.js
+          grep -q 'kix-password-recovery.js' site/owner.html
           node --check site/kix-owner-content.js
           node --check site/kix-store-content.js
           test -f site/kix-product-order-counts.css
